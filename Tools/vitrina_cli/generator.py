@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import textwrap
 import unicodedata
@@ -18,7 +19,10 @@ TEMPLATE = """{header}
 {imports}
 
 enum VitrinaGenerated {{
-    static let outputDirectory = URL(fileURLWithPath: {output})
+    static let outputDirectory = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent()
+        .appendingPathComponent({output})
+        .standardizedFileURL
 
     @MainActor
     static let entries: [VitrinaEntry] = [
@@ -52,7 +56,7 @@ def generate(config: VitrinaConfig, scan: VitrinaScan) -> str:
     return TEMPLATE.format(
         header=HEADER,
         imports=_imports(config, scan.imports),
-        output=_literal(str(config.capture_directory)),
+        output=_literal(os.path.relpath(config.capture_directory, config.generated.parent)),
         entries=textwrap.indent("\n".join(entries), " " * 8),
     )
 
