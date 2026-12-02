@@ -1,6 +1,8 @@
 {
   "module": "VitrinaShowcase",
-  "sources": ["VitrinaShowcase"],
+  "sources": [
+    "VitrinaShowcase"
+  ],
   "generated": "VitrinaShowcaseTests/VitrinaGenerated.swift",
   "project": "VitrinaShowcase.xcodeproj",
   "scheme": "VitrinaShowcase",

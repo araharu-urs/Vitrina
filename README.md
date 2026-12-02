@@ -11,20 +11,9 @@ Catálogo web de tus componentes SwiftUI, generado desde tus `#Preview`, en Ligh
    https://github.com/araharu-urs/Vitrina.git
    ```
 2. **Enlaza los productos:** `Vitrina` a tu app y `VitrinaRecorder` a tu target de Unit Tests. El target de tests debe tener tu app como *Host Application*.
-3. **Crea `vitrina.json`** junto a tu `.xcodeproj`:
-   ```json
-   {
-     "module": "MiApp",
-     "sources": ["MiApp"],
-     "generated": "MiAppTests/VitrinaGenerated.swift",
-     "project": "MiApp.xcodeproj",
-     "scheme": "MiApp",
-     "testTarget": "MiAppTests",
-     "destination": "platform=iOS Simulator,name=iPhone 17 Pro",
-     "output": ".vitrina"
-   }
-   ```
-   Agrega `.vitrina/` a tu `.gitignore`.
+3. Agrega `.vitrina/` a tu `.gitignore`.
+
+La configuración se genera sola: la primera vez que corres Vitrina, lee tu `.xcodeproj` (app, target de tests, scheme) y elige un simulador de iPhone, y lo guarda en `vitrina.json`. Edítalo si quieres otro simulador (por ejemplo un iPad) o si tu proyecto tiene varias apps.
 
 ## Marcar previews
 
@@ -61,6 +50,7 @@ Busca los previews, los captura en el simulador y abre el catálogo en `http://1
 
 | Comando | Qué hace |
 | -- | -- |
+| `init` | Crea `vitrina.json` sin correr nada más. |
 | `scan` | Genera `VitrinaGenerated.swift` en el target de tests. |
 | `record` | Captura en el simulador. |
 | `build` | Arma el sitio en `.vitrina/site`. |

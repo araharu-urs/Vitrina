@@ -3,21 +3,13 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 DEFAULT_CONFIG_NAME = "vitrina.json"
 
-TEMPLATE = {
-    "module": "MiApp",
-    "sources": ["MiApp"],
-    "generated": "MiAppTests/VitrinaGenerated.swift",
-    "project": "MiApp.xcodeproj",
-    "scheme": "MiApp",
-    "testTarget": "MiAppTests",
-    "destination": "platform=iOS Simulator,name=iPhone 17 Pro",
-    "output": ".vitrina",
-    "port": 8787,
-}
+DEFAULT_DESTINATION = "platform=iOS Simulator,name=iPhone 17 Pro"
+DEFAULT_OUTPUT = ".vitrina"
+DEFAULT_PORT = 8787
 
 
 class VitrinaConfigError(Exception):
@@ -53,7 +45,7 @@ class VitrinaConfig:
     @classmethod
     def load(cls, path: Path) -> "VitrinaConfig":
         if not path.exists():
-            raise VitrinaConfigError(f"No existe {path}. Crea uno con: vitrina.py init")
+            raise VitrinaConfigError(f"No existe {path}")
         raw = json.loads(path.read_text(encoding="utf-8"))
         root = path.resolve().parent
         missing = [key for key in ("module", "sources", "generated", "scheme", "testTarget") if key not in raw]
@@ -68,15 +60,13 @@ class VitrinaConfig:
             generated=root / raw["generated"],
             scheme=raw["scheme"],
             test_target=raw["testTarget"],
-            destination=raw.get("destination", TEMPLATE["destination"]),
-            output=root / raw.get("output", TEMPLATE["output"]),
-            port=int(raw.get("port", TEMPLATE["port"])),
+            destination=raw.get("destination", DEFAULT_DESTINATION),
+            output=root / raw.get("output", DEFAULT_OUTPUT),
+            port=int(raw.get("port", DEFAULT_PORT)),
             project=root / raw["project"] if "project" in raw else None,
             workspace=root / raw["workspace"] if "workspace" in raw else None,
         )
 
     @staticmethod
-    def write_template(path: Path) -> None:
-        if path.exists():
-            raise VitrinaConfigError(f"{path} ya existe")
-        path.write_text(json.dumps(TEMPLATE, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    def write(path: Path, values: Dict[str, object]) -> None:
+        path.write_text(json.dumps(values, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
