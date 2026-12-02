@@ -1,11 +1,11 @@
-// swift-tools-version: 6.3
+// swift-tools-version: 6.0
 
 import PackageDescription
 
 let package = Package(
     name: "Vitrina",
     platforms: [
-        .iOS(.v17)
+        .iOS(.v15)
     ],
     products: [
         .library(name: "Vitrina", targets: ["Vitrina"]),

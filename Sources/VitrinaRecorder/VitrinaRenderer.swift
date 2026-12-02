@@ -14,7 +14,7 @@ struct VitrinaRenderer {
         let host = UIHostingController(rootView: entry.makeView())
         host.view.backgroundColor = .systemBackground
         if entry.metadata.layout != .device {
-            host.safeAreaRegions = []
+            ignoreSafeArea(of: host)
         }
 
         let size = VitrinaCanvas(screen: scene.screen.bounds.size).size(for: entry.metadata.layout, host: host)
@@ -40,6 +40,14 @@ struct VitrinaRenderer {
             throw VitrinaRecorderError.missingWindowScene
         }
         return scene
+    }
+
+    private func ignoreSafeArea(of host: UIHostingController<AnyView>) {
+        if #available(iOS 16.4, *) {
+            host.safeAreaRegions = []
+        } else {
+            host.rootView = AnyView(host.rootView.ignoresSafeArea())
+        }
     }
 
     private func settle() {
