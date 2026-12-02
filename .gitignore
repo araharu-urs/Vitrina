@@ -26,3 +26,5 @@ GEMINI.md
 .github/copilot-instructions.md
 .aider*
 .codex/
+
+.playwright-mcp/
