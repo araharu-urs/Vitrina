@@ -8,15 +8,12 @@ let package = Package(
         .iOS(.v17)
     ],
     products: [
-        .library(
-            name: "Vitrina",
-            targets: ["Vitrina"]
-        )
+        .library(name: "Vitrina", targets: ["Vitrina"]),
+        .library(name: "VitrinaRecorder", targets: ["VitrinaRecorder"])
     ],
     targets: [
-        .target(
-            name: "Vitrina"
-        )
+        .target(name: "Vitrina"),
+        .target(name: "VitrinaRecorder", dependencies: ["Vitrina"])
     ],
     swiftLanguageModes: [.v6]
 )
