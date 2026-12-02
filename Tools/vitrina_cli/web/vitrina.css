@@ -179,7 +179,23 @@ body {
 
 .vitrina-info { padding: 12px 14px 14px; border-top: 1px solid var(--border); }
 .vitrina-info h3 { margin: 0; font-size: 15px; }
-.vitrina-source { margin: 2px 0 0; color: var(--text-muted); font: 12px ui-monospace, "SF Mono", monospace; }
+.vitrina-title { display: flex; align-items: baseline; gap: 8px; }
+.vitrina-link { color: var(--text-muted); text-decoration: none; opacity: 0; transition: opacity 0.15s; }
+.vitrina-card:hover .vitrina-link, .vitrina-link:focus { opacity: 1; }
+
+.vitrina-source {
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: 12px ui-monospace, "SF Mono", monospace;
+  cursor: copy;
+}
+
+.vitrina-source:hover { color: var(--accent); }
+
+.vitrina-card.is-focused { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .vitrina-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 

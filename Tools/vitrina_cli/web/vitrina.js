@@ -15,6 +15,14 @@ async function loadVitrina() {
     `${manifest.entries.length} componentes · ${manifest.device} · ${date}`;
   bindVitrinaControls();
   renderVitrina();
+  focusVitrinaHash();
+}
+
+function focusVitrinaHash() {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!target) return;
+  target.scrollIntoView({ block: "center" });
+  target.classList.add("is-focused");
 }
 
 function bindVitrinaControls() {
@@ -92,12 +100,14 @@ function renderVitrinaCatalog(groups) {
 }
 
 function vitrinaCard(entry) {
-  const card = element("article", { class: "vitrina-card" });
+  const card = element("article", { class: "vitrina-card", id: entry.id });
   const stages = element("div", { class: "vitrina-stages" });
   stages.append(...visibleVitrinaSnapshots(entry).map((snapshot) => vitrinaStage(entry, snapshot)));
 
   const info = element("div", { class: "vitrina-info" });
-  info.append(element("h3", {}, entry.name), element("p", { class: "vitrina-source" }, `${entry.file}:${entry.line}`));
+  const title = element("div", { class: "vitrina-title" });
+  title.append(element("h3", {}, entry.name), element("a", { class: "vitrina-link", href: `#${entry.id}`, title: "Enlace a este componente" }, "#"));
+  info.append(title, vitrinaSource(entry));
   if (entry.tags.length > 0) {
     const tags = element("div", { class: "vitrina-tags" });
     tags.append(...entry.tags.map((tag) => element("span", { class: "vitrina-tag" }, tag)));
@@ -105,6 +115,17 @@ function vitrinaCard(entry) {
   }
   card.append(stages, info);
   return card;
+}
+
+function vitrinaSource(entry) {
+  const reference = `${entry.file}:${entry.line}`;
+  const button = element("button", { class: "vitrina-source", type: "button", title: "Copiar ubicación" }, reference);
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(reference);
+    button.textContent = "Copiado";
+    setTimeout(() => { button.textContent = reference; }, 1200);
+  });
+  return button;
 }
 
 function vitrinaStage(entry, snapshot) {
