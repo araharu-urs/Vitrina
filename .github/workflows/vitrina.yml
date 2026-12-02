@@ -1,0 +1,45 @@
+name: Vitrina
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: vitrina-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Paquete (iOS Simulator)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar Vitrina y VitrinaRecorder
+        run: xcodebuild -scheme Vitrina-Package -destination 'generic/platform=iOS Simulator' build -quiet
+
+  catalog:
+    name: Catálogo del Showcase
+    runs-on: macos-26
+    needs: package
+    defaults:
+      run:
+        working-directory: Showcase
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: Showcase/.vitrina/DerivedData
+          key: vitrina-deriveddata-${{ runner.os }}-${{ hashFiles('Package.swift', 'Sources/**', 'Showcase/**/*.swift', 'Showcase/**/project.pbxproj') }}
+          restore-keys: vitrina-deriveddata-${{ runner.os }}-
+      - name: Escanear previews
+        run: python3 ../Tools/vitrina.py scan
+      - name: Capturar en el simulador
+        run: python3 ../Tools/vitrina.py record
+      - name: Armar el sitio
+        run: python3 ../Tools/vitrina.py build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vitrina-catalogo
+          path: Showcase/.vitrina/site

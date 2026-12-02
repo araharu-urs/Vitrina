@@ -1,0 +1,11 @@
+{
+  "module": "VitrinaShowcase",
+  "sources": ["VitrinaShowcase"],
+  "generated": "VitrinaShowcaseTests/VitrinaGenerated.swift",
+  "project": "VitrinaShowcase.xcodeproj",
+  "scheme": "VitrinaShowcase",
+  "testTarget": "VitrinaShowcaseTests",
+  "destination": "platform=iOS Simulator,name=iPhone 17 Pro",
+  "output": ".vitrina",
+  "port": 8787
+}
