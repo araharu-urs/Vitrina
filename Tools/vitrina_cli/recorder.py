@@ -29,6 +29,7 @@ def _command(config: VitrinaConfig) -> List[str]:
         "-destination", config.destination,
         "-derivedDataPath", str(config.derived_data_directory),
         "-parallel-testing-enabled", "NO",
+        "-skipMacroValidation",
         f"-only-testing:{config.test_target}/VitrinaCapture",
         "-quiet",
     ]
