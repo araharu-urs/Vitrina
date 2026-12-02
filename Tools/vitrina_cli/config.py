@@ -46,6 +46,10 @@ class VitrinaConfig:
     def site_directory(self) -> Path:
         return self.output / "site"
 
+    @property
+    def derived_data_directory(self) -> Path:
+        return self.output / "DerivedData"
+
     @classmethod
     def load(cls, path: Path) -> "VitrinaConfig":
         if not path.exists():

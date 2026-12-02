@@ -27,6 +27,8 @@ def _command(config: VitrinaConfig) -> List[str]:
         *container,
         "-scheme", config.scheme,
         "-destination", config.destination,
+        "-derivedDataPath", str(config.derived_data_directory),
+        "-parallel-testing-enabled", "NO",
         f"-only-testing:{config.test_target}/VitrinaCapture",
         "-quiet",
     ]
