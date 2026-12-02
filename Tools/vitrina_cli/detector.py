@@ -4,7 +4,9 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import List, Optional, Tuple
+
+from .config import GENERATED_FILE, VitrinaConfig
 
 APPLICATION = "com.apple.product-type.application"
 UNIT_TEST = "com.apple.product-type.bundle.unit-test"
@@ -19,23 +21,22 @@ class VitrinaDetectionError(Exception):
     pass
 
 
-def detect(root: Path) -> Dict[str, object]:
-    """Deduce la configuración de Vitrina a partir del proyecto de Xcode que hay en `root`."""
+def detect(root: Path) -> VitrinaConfig:
+    """Lee el proyecto de Xcode que hay en `root` y arma la configuración de Vitrina."""
+    root = root.resolve()
     project = _single(root, "*.xcodeproj", "proyecto .xcodeproj")
-    workspace = _workspace(root)
     app, tests = _targets(project)
-    container = {"workspace": workspace.name} if workspace else {"project": project.name}
-    return {
-        "module": _module_name(app),
-        "sources": [app] if (root / app).is_dir() else ["."],
-        "generated": f"{tests}/VitrinaGenerated.swift",
-        **container,
-        "scheme": _scheme(project, app),
-        "testTarget": tests,
-        "destination": f"platform=iOS Simulator,name={_simulator()}",
-        "output": ".vitrina",
-        "port": 8787,
-    }
+    return VitrinaConfig(
+        root=root,
+        module=_module_name(app),
+        sources=[root / app] if (root / app).is_dir() else [root],
+        generated=root / tests / GENERATED_FILE,
+        scheme=_scheme(project, app),
+        test_target=tests,
+        destination=f"platform=iOS Simulator,name={_simulator()}",
+        project=project,
+        workspace=_workspace(root),
+    )
 
 
 def _single(root: Path, pattern: str, description: str) -> Path:
@@ -44,7 +45,7 @@ def _single(root: Path, pattern: str, description: str) -> Path:
         raise VitrinaDetectionError(f"No encontré un {description} en {root}")
     if len(matches) > 1:
         names = ", ".join(match.name for match in matches)
-        raise VitrinaDetectionError(f"Hay varios ({names}); crea vitrina.json a mano o usa --config")
+        raise VitrinaDetectionError(f"Hay varios ({names}); corre Vitrina en la carpeta de uno solo")
     return matches[0]
 
 

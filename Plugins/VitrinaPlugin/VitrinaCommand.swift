@@ -22,7 +22,7 @@ struct VitrinaCommand {
     func run(in directory: URL) throws {
         let process = Process()
         process.executableURL = Self.python
-        process.arguments = [Self.script.path] + configArguments(in: directory) + arguments
+        process.arguments = [Self.script.path] + pathArguments(in: directory) + arguments
         process.currentDirectoryURL = directory
         process.environment = ProcessInfo.processInfo.environment.merging(["PYTHONDONTWRITEBYTECODE": "1"]) { _, new in new }
         try process.run()
@@ -32,8 +32,8 @@ struct VitrinaCommand {
         }
     }
 
-    private func configArguments(in directory: URL) -> [String] {
-        guard !arguments.contains("--config") else { return [] }
-        return ["--config", directory.appendingPathComponent("vitrina.json").path]
+    private func pathArguments(in directory: URL) -> [String] {
+        guard !arguments.contains("--path") else { return [] }
+        return ["--path", directory.path]
     }
 }
