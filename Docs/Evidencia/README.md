@@ -34,4 +34,8 @@ Capturas del catálogo web generado al correr `vitrina.py run` sobre la app `Sho
 
 ![Catálogo en celular](08-movil.png)
 
+## 9. Vista en tablet
+
+![Catálogo en tablet](09-tablet.png)
+
 Para actualizarlas, vuelve a correr Vitrina y reemplaza cada imagen con el mismo nombre, en PNG.
