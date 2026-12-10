@@ -6,6 +6,7 @@ from typing import List, Optional
 
 OUTPUT_DIRECTORY = ".vitrina"
 GENERATED_FILE = "VitrinaGenerated.swift"
+LAUNCHER_FILE = "vitrina"
 PORT = 8787
 
 
@@ -25,6 +26,10 @@ class VitrinaConfig:
     @property
     def output(self) -> Path:
         return self.root / OUTPUT_DIRECTORY
+
+    @property
+    def launcher(self) -> Path:
+        return self.root / LAUNCHER_FILE
 
     @property
     def capture_directory(self) -> Path:

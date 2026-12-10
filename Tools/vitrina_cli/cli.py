@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
-from . import detector, generator, recorder, scanner, server, site
+from . import detector, generator, launcher, recorder, scanner, server, site
 from .config import VitrinaConfig
 from .detector import VitrinaDetectionError
 from .recorder import VitrinaRecordError
@@ -53,6 +53,8 @@ def _scan(arguments: argparse.Namespace) -> None:
         print(f"aviso: {warning}", file=sys.stderr)
     generator.write(config, result)
     print(f"{config.project.name} · tests: {config.test_target} · {len(result.previews)} previews → {config.generated.relative_to(config.root)}")
+    if launcher.write(config) is None:
+        print(f"aviso: ya existe una carpeta {config.launcher.name}; no se creó el script ./vitrina", file=sys.stderr)
 
 
 def _record(arguments: argparse.Namespace) -> None:
