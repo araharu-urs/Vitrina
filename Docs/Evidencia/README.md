@@ -1,11 +1,37 @@
 # Evidencia
 
-Capturas del README principal, tomadas al correr `vitrina.py run` sobre la app `Showcase` (iPhone 17 Pro, iOS 26.5).
+Capturas del catálogo web generado al correr `vitrina.py run` sobre la app `Showcase` (10 previews, iPhone 17 Pro, iOS 26.5).
 
-| Archivo | Qué muestra |
-| -- | -- |
-| `01-terminal.png` | La salida de `vitrina.py run`. |
-| `02-catalogo.png` | El catálogo en el navegador, con Light y Dark lado a lado. |
-| `03-pantallas-dark.png` | Una pantalla completa (`layout: .device`) con el catálogo en tema oscuro. |
+## 1. Ejecución
+
+![Salida de vitrina.py run](01-terminal.png)
+
+## 2. Catálogo con Light y Dark lado a lado
+
+![Catálogo](02-catalogo.png)
+
+## 3. Pantalla completa (`layout: .device`) con el sitio en tema oscuro
+
+![Pantallas en tema oscuro](03-pantallas-dark.png)
+
+## 4. Catálogo completo
+
+![Catálogo completo](04-catalogo-completo.png)
+
+## 5. Filtro Light
+
+![Filtro Light](05-filtro-light.png)
+
+## 6. Filtro Dark
+
+![Filtro Dark](06-filtro-dark.png)
+
+## 7. Búsqueda por nombre, tag o archivo
+
+![Búsqueda de login](07-busqueda.png)
+
+## 8. Vista en celular
+
+![Catálogo en celular](08-movil.png)
 
 Para actualizarlas, vuelve a correr Vitrina y reemplaza cada imagen con el mismo nombre, en PNG.

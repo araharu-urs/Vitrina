@@ -18,6 +18,8 @@ Las pantallas completas se capturan con `layout: .device`:
 
 ![Pantallas en el catálogo con tema oscuro](Docs/Evidencia/03-pantallas-dark.png)
 
+Más capturas (filtros, búsqueda y vista en celular) en [Docs/Evidencia](Docs/Evidencia/README.md).
+
 ## Instalación
 
 1. En Xcode, *File → Add Package Dependencies…* y pega:
