@@ -14,9 +14,9 @@ Cada componente aparece en Light y Dark, agrupado por categoría, con su archivo
 
 ![Catálogo de Vitrina](Docs/Evidencia/02-catalogo.png)
 
-Las pantallas completas se capturan con `layout: .device`:
+Al dar clic en un componente se abre en un lienzo, con Día y Noche lado a lado:
 
-![Pantallas en el catálogo con tema oscuro](Docs/Evidencia/03-pantallas-dark.png)
+![Lienzo con una pantalla en Día y Noche](Docs/Evidencia/10-lienzo.png)
 
 Más capturas (filtros, búsqueda y vista en celular) en [Docs/Evidencia](Docs/Evidencia/README.md).
 
@@ -44,7 +44,22 @@ import Vitrina
 
 Eso es todo. No cambia cómo se ve el preview; solo le dice a Vitrina que lo incluya.
 
-**2. Solo la primera vez:** en Xcode, clic derecho en tu proyecto → **Vitrina**. Esto crea el script `vitrina` junto a tu `.xcodeproj`. Súbelo a git y nadie más del equipo tendrá que repetir este paso.
+**2. Solo la primera vez, crea el script `vitrina`** desde Xcode:
+
+1. Abre el navegador de archivos, el panel de la izquierda (`⌘1`).
+2. Hasta arriba está el ícono azul con el nombre de tu proyecto. Es el proyecto, no una carpeta.
+3. Haz clic derecho sobre ese ícono. Al final del menú aparecen las herramientas de tus paquetes: elige **Vitrina** (según la versión de Xcode puede decir `vitrina` o `VitrinaPlugin`).
+4. Si Xcode pregunta en qué target correrlo, marca el de tu app y presiona **Run**.
+5. Si aparece *Allow Command to Change Files?*, presiona **Allow Command to Change Files**. Vitrina necesita ese permiso para escribir sus archivos.
+6. Comprueba en la terminal, desde la carpeta del proyecto, que `ls` muestre un archivo `vitrina` junto a tu `.xcodeproj`.
+
+Súbelo a git y nadie más del equipo tendrá que repetir este paso.
+
+Si no encuentras el menú, créalo desde la terminal. La ruta es larga, pero solo se usa esta vez:
+
+```bash
+python3 ~/Library/Developer/Xcode/DerivedData/<TuApp>-*/SourcePackages/checkouts/Vitrina/Tools/vitrina.py scan
+```
 
 **3. Genera el catálogo** desde la carpeta de tu proyecto:
 
@@ -52,9 +67,21 @@ Eso es todo. No cambia cómo se ve el preview; solo le dice a Vitrina que lo inc
 ./vitrina run
 ```
 
-Se abre `http://127.0.0.1:8787` con tus componentes agrupados por categoría. Detén el servidor con `Ctrl+C`.
+Esto es lo que pasa:
+
+1. Busca tus previews y muestra cuántos encontró: `· 10 previews →`.
+2. Compila y abre el simulador de iPhone para capturar cada componente en Light y Dark. No lo toques ni cierres la terminal. La primera vez tarda unos minutos.
+3. Arma el sitio y abre tu navegador en `http://127.0.0.1:8787`.
 
 El script busca solo el paquete Vitrina de tu proyecto, ya sea que lo instalaste por URL o como paquete local.
+
+**4. Usa el catálogo:**
+
+- A la izquierda, **Todos** y las categorías: elige una para ver solo esos componentes. Arriba, el buscador (por nombre, tag o archivo) y los filtros **Ambas / Light / Dark**.
+- Clic en un componente para abrirlo en el lienzo, con su versión de **Día** y de **Noche** lado a lado. Vuelve con **← categoría** o con `Esc`.
+- Clic en la ruta del archivo para copiarla y buscarla en Xcode.
+
+Para cerrarlo, presiona `Ctrl+C` en la terminal. Cada vez que cambies un componente, vuelve a correr `./vitrina run`; el paso 2 ya no se repite.
 
 ## Opciones
 

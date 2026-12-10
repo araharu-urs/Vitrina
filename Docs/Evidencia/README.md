@@ -38,4 +38,12 @@ Capturas del catálogo web generado al correr `vitrina.py run` sobre la app `Sho
 
 ![Catálogo en tablet](09-tablet.png)
 
+## 10. Lienzo de un componente: Día y Noche
+
+![Lienzo con una pantalla](10-lienzo.png)
+
+## 11. Lienzo con el sitio en tema oscuro
+
+![Lienzo de un botón en tema oscuro](11-lienzo-tema-oscuro.png)
+
 Para actualizarlas, vuelve a correr Vitrina y reemplaza cada imagen con el mismo nombre, en PNG.

@@ -2,9 +2,12 @@ const VitrinaState = {
   entries: [],
   query: "",
   appearance: "all",
+  category: null,
+  selected: null,
 };
 
 const VitrinaLabels = { light: "Light", dark: "Dark" };
+const VitrinaCanvasLabels = { light: "Día", dark: "Noche" };
 
 async function loadVitrina() {
   const response = await fetch("vitrina-manifest.json", { cache: "no-store" });
@@ -14,20 +17,16 @@ async function loadVitrina() {
   document.getElementById("vitrina-meta").textContent =
     `${manifest.entries.length} componentes · ${manifest.device} · ${date}`;
   bindVitrinaControls();
-  renderVitrina();
-  focusVitrinaHash();
-}
-
-function focusVitrinaHash() {
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (!target) return;
-  target.scrollIntoView({ block: "center" });
-  target.classList.add("is-focused");
+  applyVitrinaRoute();
 }
 
 function bindVitrinaControls() {
   document.getElementById("vitrina-search").addEventListener("input", (event) => {
     VitrinaState.query = event.target.value.trim().toLowerCase();
+    if (VitrinaState.selected) {
+      location.hash = "";
+      return;
+    }
     renderVitrina();
   });
   document.querySelectorAll("[data-appearance]").forEach((button) => {
@@ -39,6 +38,26 @@ function bindVitrinaControls() {
       renderVitrina();
     });
   });
+  window.addEventListener("hashchange", applyVitrinaRoute);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && VitrinaState.selected) {
+      location.hash = vitrinaAnchor(VitrinaState.selected.category);
+    }
+  });
+}
+
+function applyVitrinaRoute() {
+  const route = decodeURIComponent(location.hash.slice(1));
+  const entry = VitrinaState.entries.find((candidate) => candidate.id === route);
+  VitrinaState.selected = entry || null;
+  VitrinaState.category = entry ? entry.category : vitrinaCategoryFor(route);
+  renderVitrina();
+  window.scrollTo(0, 0);
+}
+
+function vitrinaCategoryFor(anchor) {
+  const entry = VitrinaState.entries.find((candidate) => vitrinaAnchor(candidate.category) === anchor);
+  return entry ? entry.category : null;
 }
 
 function filteredVitrinaEntries() {
@@ -66,20 +85,30 @@ function groupVitrinaEntries(entries) {
 }
 
 function renderVitrina() {
-  const groups = groupVitrinaEntries(filteredVitrinaEntries());
-  renderVitrinaCategories(groups);
-  renderVitrinaCatalog(groups);
+  const entries = filteredVitrinaEntries();
+  const groups = groupVitrinaEntries(entries);
+  renderVitrinaCategories(groups, entries.length);
+  if (VitrinaState.selected) {
+    renderVitrinaDetail(VitrinaState.selected);
+    return;
+  }
+  renderVitrinaCatalog(groups.filter(([category]) => !VitrinaState.category || category === VitrinaState.category));
 }
 
-function renderVitrinaCategories(groups) {
-  const navigation = document.getElementById("vitrina-categories");
-  navigation.replaceChildren(
-    ...groups.map(([category, entries]) => {
-      const link = element("a", { href: `#${vitrinaAnchor(category)}` }, category);
-      link.append(element("span", {}, String(entries.length)));
-      return link;
-    })
+function renderVitrinaCategories(groups, total) {
+  document.getElementById("vitrina-categories").replaceChildren(
+    vitrinaCategoryLink("Todos", "#", total, VitrinaState.category === null),
+    ...groups.map(([category, entries]) =>
+      vitrinaCategoryLink(category, `#${vitrinaAnchor(category)}`, entries.length, VitrinaState.category === category)
+    )
   );
+}
+
+function vitrinaCategoryLink(label, href, count, current) {
+  const link = element("a", { href }, label);
+  if (current) link.setAttribute("aria-current", "page");
+  link.append(element("span", {}, String(count)));
+  return link;
 }
 
 function renderVitrinaCatalog(groups) {
@@ -90,7 +119,7 @@ function renderVitrinaCatalog(groups) {
   }
   catalog.replaceChildren(
     ...groups.map(([category, entries]) => {
-      const section = element("section", { class: "vitrina-section", id: vitrinaAnchor(category) });
+      const section = element("section", { class: "vitrina-section" });
       const grid = element("div", { class: "vitrina-grid" });
       grid.append(...entries.map(vitrinaCard));
       section.append(element("h2", {}, category), grid);
@@ -100,21 +129,68 @@ function renderVitrinaCatalog(groups) {
 }
 
 function vitrinaCard(entry) {
-  const card = element("article", { class: "vitrina-card", id: entry.id });
-  const stages = element("div", { class: "vitrina-stages" });
+  const card = element("article", { class: "vitrina-card" });
+  const stages = element("a", { class: "vitrina-stages", href: `#${entry.id}`, title: "Abrir en el lienzo" });
   stages.append(...visibleVitrinaSnapshots(entry).map((snapshot) => vitrinaStage(entry, snapshot)));
 
   const info = element("div", { class: "vitrina-info" });
-  const title = element("div", { class: "vitrina-title" });
-  title.append(element("h3", {}, entry.name), element("a", { class: "vitrina-link", href: `#${entry.id}`, title: "Enlace a este componente" }, "#"));
-  info.append(title, vitrinaSource(entry));
-  if (entry.tags.length > 0) {
-    const tags = element("div", { class: "vitrina-tags" });
-    tags.append(...entry.tags.map((tag) => element("span", { class: "vitrina-tag" }, tag)));
-    info.append(tags);
-  }
+  info.append(element("h3", {}, entry.name), vitrinaSource(entry));
+  if (entry.tags.length > 0) info.append(vitrinaTags(entry));
   card.append(stages, info);
   return card;
+}
+
+function vitrinaStage(entry, snapshot) {
+  const stage = element("div", { class: `vitrina-stage is-${snapshot.appearance}` });
+  stage.append(
+    element("img", {
+      src: snapshot.image,
+      alt: `${entry.name} · ${VitrinaLabels[snapshot.appearance]}`,
+      width: Math.round(snapshot.width),
+      loading: "lazy",
+    }),
+    element("span", { class: "vitrina-stage-label" }, VitrinaLabels[snapshot.appearance])
+  );
+  return stage;
+}
+
+function renderVitrinaDetail(entry) {
+  const heading = element("div", { class: "vitrina-detail-heading" });
+  heading.append(element("h2", {}, entry.name), vitrinaSource(entry));
+  if (entry.tags.length > 0) heading.append(vitrinaTags(entry));
+
+  const canvas = element("div", { class: "vitrina-canvas" });
+  canvas.append(...entry.snapshots.map((snapshot) => vitrinaArtboard(entry, snapshot)));
+
+  const detail = element("section", { class: "vitrina-detail" });
+  detail.append(
+    element("a", { class: "vitrina-back", href: `#${vitrinaAnchor(entry.category)}` }, `← ${entry.category}`),
+    heading,
+    canvas
+  );
+  document.getElementById("vitrina-catalog").replaceChildren(detail);
+}
+
+function vitrinaArtboard(entry, snapshot) {
+  const label = VitrinaCanvasLabels[snapshot.appearance];
+  const width = Math.round(snapshot.width);
+  const ratio = snapshot.width / snapshot.height;
+  const artboard = element("figure", { class: `vitrina-artboard is-${snapshot.appearance}` });
+  artboard.append(
+    element("figcaption", {}, label),
+    element("img", {
+      src: snapshot.image,
+      alt: `${entry.name} · ${label}`,
+      style: `width: min(${width}px, 100%, calc((100vh - 340px) * ${ratio.toFixed(4)}))`,
+    })
+  );
+  return artboard;
+}
+
+function vitrinaTags(entry) {
+  const tags = element("div", { class: "vitrina-tags" });
+  tags.append(...entry.tags.map((tag) => element("span", { class: "vitrina-tag" }, tag)));
+  return tags;
 }
 
 function vitrinaSource(entry) {
@@ -126,25 +202,6 @@ function vitrinaSource(entry) {
     setTimeout(() => { button.textContent = reference; }, 1200);
   });
   return button;
-}
-
-function vitrinaStage(entry, snapshot) {
-  const stage = element("div", { class: `vitrina-stage is-${snapshot.appearance}` });
-  const image = element("img", {
-    src: snapshot.image,
-    alt: `${entry.name} · ${VitrinaLabels[snapshot.appearance]}`,
-    width: Math.round(snapshot.width),
-    loading: "lazy",
-  });
-  stage.append(image, element("span", { class: "vitrina-stage-label" }, VitrinaLabels[snapshot.appearance]));
-  stage.addEventListener("click", () => openVitrinaViewer(image.src, image.alt));
-  return stage;
-}
-
-function openVitrinaViewer(source, caption) {
-  document.getElementById("vitrina-viewer-image").src = source;
-  document.getElementById("vitrina-viewer-caption").textContent = caption;
-  document.getElementById("vitrina-viewer").showModal();
 }
 
 function vitrinaAnchor(category) {
@@ -160,6 +217,6 @@ function element(tag, attributes = {}, text) {
 
 loadVitrina().catch(() => {
   document.getElementById("vitrina-catalog").replaceChildren(
-    element("p", { class: "vitrina-empty" }, "No se encontró vitrina-manifest.json. Ejecuta: vitrina.py run")
+    element("p", { class: "vitrina-empty" }, "No se encontró vitrina-manifest.json. Ejecuta: ./vitrina run")
   );
 });

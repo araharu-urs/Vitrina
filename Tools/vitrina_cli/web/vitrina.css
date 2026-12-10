@@ -128,7 +128,14 @@ body {
 .vitrina-categories a:hover { background: var(--surface-muted); }
 .vitrina-categories span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
-.vitrina-section { margin-bottom: 40px; scroll-margin-top: 96px; }
+.vitrina-categories a[aria-current="page"],
+.vitrina-categories a[aria-current="page"] span {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.vitrina-section { margin-bottom: 40px; }
 .vitrina-section h2 { margin: 0 0 14px; font-size: 22px; letter-spacing: -0.01em; }
 
 .vitrina-grid {
@@ -144,9 +151,12 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
+  transition: border-color 0.15s;
 }
 
-.vitrina-stages { display: flex; flex: 1; }
+.vitrina-card:hover { border-color: var(--accent); }
+
+.vitrina-stages { display: flex; flex: 1; color: inherit; text-decoration: none; }
 
 .vitrina-stage {
   flex: 1;
@@ -157,7 +167,6 @@ body {
   gap: 8px;
   min-width: 0;
   padding: 20px 12px 12px;
-  cursor: zoom-in;
 }
 
 .vitrina-stage.is-light { background: var(--stage-light); }
@@ -179,9 +188,6 @@ body {
 
 .vitrina-info { padding: 12px 14px 14px; border-top: 1px solid var(--border); }
 .vitrina-info h3 { margin: 0; font-size: 15px; }
-.vitrina-title { display: flex; align-items: baseline; gap: 8px; }
-.vitrina-link { color: var(--text-muted); text-decoration: none; opacity: 0; transition: opacity 0.15s; }
-.vitrina-card:hover .vitrina-link, .vitrina-link:focus { opacity: 1; }
 
 .vitrina-source {
   max-width: 100%;
@@ -198,8 +204,6 @@ body {
 
 .vitrina-source:hover { color: var(--accent); }
 
-.vitrina-card.is-focused { outline: 2px solid var(--accent); outline-offset: 2px; }
-
 .vitrina-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
 .vitrina-tag {
@@ -212,40 +216,61 @@ body {
 
 .vitrina-empty { padding: 48px; text-align: center; color: var(--text-muted); }
 
-.vitrina-viewer {
-  max-width: min(92vw, 900px);
-  max-height: 92vh;
-  padding: 24px;
-  border: 0;
+.vitrina-detail { display: flex; flex-direction: column; gap: 14px; }
+.vitrina-back { align-self: flex-start; color: var(--accent); text-decoration: none; font-size: 14px; }
+.vitrina-back:hover { text-decoration: underline; }
+.vitrina-detail-heading h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+
+.vitrina-canvas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  min-height: calc(100vh - 260px);
+  overflow: hidden;
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
 }
 
-.vitrina-viewer::backdrop { background: rgb(0 0 0 / 0.6); }
-.vitrina-viewer img { display: block; max-width: 100%; max-height: 78vh; margin: 0 auto; }
-.vitrina-viewer p { margin: 12px 0 0; text-align: center; color: var(--text-muted); }
+.vitrina-artboard {
+  --dot: rgb(0 0 0 / 0.14);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 64px 32px 40px;
+  background-color: #f2f2f5;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+}
 
-.vitrina-close {
+.vitrina-artboard.is-dark { --dot: rgb(255 255 255 / 0.14); background-color: #121214; }
+
+.vitrina-artboard figcaption {
   position: absolute;
-  top: 8px;
-  right: 12px;
-  border: 0;
-  background: none;
-  color: var(--text-muted);
-  font-size: 26px;
-  cursor: pointer;
+  top: 18px;
+  left: 18px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  color: #1d1d1f;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
 }
 
-@media (hover: none) {
-  .vitrina-link { opacity: 1; }
+.vitrina-artboard.is-dark figcaption { background: rgb(255 255 255 / 0.12); color: #f5f5f7; }
+
+.vitrina-artboard img {
+  display: block;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 32px rgb(0 0 0 / 0.22);
 }
 
 @media (max-width: 1024px) {
   .vitrina-header { position: static; }
   .vitrina-layout { grid-template-columns: 180px 1fr; }
   .vitrina-categories { top: 24px; }
-  .vitrina-section { scroll-margin-top: 24px; }
 }
 
 @media (max-width: 760px) {
@@ -265,14 +290,13 @@ body {
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
   }
-  .vitrina-categories a { white-space: nowrap; gap: 8px; background: var(--surface-muted); }
-  .vitrina-section { scroll-margin-top: 64px; }
-  .vitrina-section h2 { font-size: 20px; }
+  .vitrina-categories a { white-space: nowrap; gap: 8px; background: var(--surface-muted); }  .vitrina-section h2 { font-size: 20px; }
   .vitrina-controls { flex-wrap: wrap; width: 100%; }
   #vitrina-search { flex: 1 1 100%; width: auto; }
   .vitrina-segmented { flex: 1; }
   .vitrina-segmented button { flex: 1; }
   .vitrina-stage { padding: 14px 8px 8px; }
   .vitrina-stage img { max-height: 360px; }
-  .vitrina-viewer { padding: 16px; }
+  .vitrina-canvas { min-height: 0; }
+  .vitrina-artboard { padding: 56px 16px 24px; }
 }
