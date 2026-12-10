@@ -1,12 +1,11 @@
 # Evidencia
 
-Capturas que muestra el README principal en *Cómo se ve*. Guarda cada imagen aquí con el nombre exacto, en PNG.
+Capturas del README principal, tomadas al correr `vitrina.py run` sobre la app `Showcase` (iPhone 17 Pro, iOS 26.5).
 
-| Archivo | Qué capturar |
+| Archivo | Qué muestra |
 | -- | -- |
-| `01-preview-xcode.png` | Un `#Preview` con `.vitrina(...)` abierto en Xcode, con el canvas visible. |
-| `02-terminal.png` | La terminal después de `vitrina.py run`, con el resumen de previews y la URL. |
-| `03-catalogo-light.png` | El catálogo en el navegador con el filtro **Light**. |
-| `04-catalogo-dark.png` | El catálogo en el navegador con el filtro **Dark**. |
+| `01-terminal.png` | La salida de `vitrina.py run`. |
+| `02-catalogo.png` | El catálogo en el navegador, con Light y Dark lado a lado. |
+| `03-pantallas-dark.png` | Una pantalla completa (`layout: .device`) con el catálogo en tema oscuro. |
 
-Con `⌘⇧4` y luego `Espacio` capturas una ventana completa.
+Para actualizarlas, vuelve a correr Vitrina y reemplaza cada imagen con el mismo nombre, en PNG.

@@ -6,10 +6,17 @@ Catálogo web de tus componentes SwiftUI, generado desde tus `#Preview`, en Ligh
 
 ## Cómo se ve
 
-| Tu preview en Xcode | El catálogo en el navegador |
-| -- | -- |
-| ![Preview en Xcode](Docs/Evidencia/01-preview-xcode.png) | ![Catálogo en Light](Docs/Evidencia/03-catalogo-light.png) |
-| ![Vitrina en la terminal](Docs/Evidencia/02-terminal.png) | ![Catálogo en Dark](Docs/Evidencia/04-catalogo-dark.png) |
+Un solo comando busca los previews, los captura en el simulador y abre el catálogo:
+
+![Vitrina en la terminal](Docs/Evidencia/01-terminal.png)
+
+Cada componente aparece en Light y Dark, agrupado por categoría, con su archivo y línea:
+
+![Catálogo de Vitrina](Docs/Evidencia/02-catalogo.png)
+
+Las pantallas completas se capturan con `layout: .device`:
+
+![Pantallas en el catálogo con tema oscuro](Docs/Evidencia/03-pantallas-dark.png)
 
 ## Instalación
 
