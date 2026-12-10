@@ -44,19 +44,17 @@ import Vitrina
 
 Eso es todo. No cambia cómo se ve el preview; solo le dice a Vitrina que lo incluya.
 
-**2. Genera el catálogo** desde la carpeta de tu `.xcodeproj`:
+**2. Solo la primera vez:** en Xcode, clic derecho en tu proyecto → **Vitrina**. Esto crea el script `vitrina` junto a tu `.xcodeproj`. Súbelo a git y nadie más del equipo tendrá que repetir este paso.
+
+**3. Genera el catálogo** desde la carpeta de tu proyecto:
 
 ```bash
-python3 <ruta-a-Vitrina>/Tools/vitrina.py run
+./vitrina run
 ```
 
 Se abre `http://127.0.0.1:8787` con tus componentes agrupados por categoría. Detén el servidor con `Ctrl+C`.
 
-Si instalaste el paquete por URL, Xcode lo descargó en DerivedData:
-
-```bash
-python3 ~/Library/Developer/Xcode/DerivedData/<TuApp>-*/SourcePackages/checkouts/Vitrina/Tools/vitrina.py run
-```
+El script busca solo el paquete Vitrina de tu proyecto, ya sea que lo instalaste por URL o como paquete local.
 
 ## Opciones
 
@@ -84,17 +82,17 @@ Si prefieres no tocar el código del preview, pon las mismas opciones en un come
 
 ## Comandos
 
-`run` hace todo. Los pasos sueltos sirven para depurar o para CI.
+`./vitrina run` hace todo. Los pasos sueltos sirven para depurar o para CI.
 
 | Comando | Qué hace |
 | -- | -- |
-| `scan` | Busca los previews y genera `VitrinaGenerated.swift` en el target de tests. |
-| `record` | Los captura en el simulador. |
-| `build` | Arma el sitio en `.vitrina/site`. |
-| `serve` | Sirve el sitio. |
-| `run` | Todo lo anterior. |
+| `./vitrina scan` | Busca los previews, genera `VitrinaGenerated.swift` en el target de tests y actualiza el script `vitrina`. Es lo que hace el clic derecho → **Vitrina** en Xcode. |
+| `./vitrina record` | Los captura en el simulador. |
+| `./vitrina build` | Arma el sitio en `.vitrina/site`. |
+| `./vitrina serve` | Sirve el sitio. |
+| `./vitrina run` | Todo lo anterior. |
 
-Usa `--path <carpeta>` para correrlo desde otra carpeta. En Xcode, clic derecho en el proyecto → **Vitrina** ejecuta `scan`.
+Sin el script, los mismos comandos se corren con `python3 <ruta-a-Vitrina>/Tools/vitrina.py --path <carpeta-del-proyecto> run`.
 
 Vitrina lee tu `.xcodeproj` en cada corrida (app, target de tests y scheme), captura en el iPhone más reciente que tengas instalado y guarda todo en `.vitrina/`.
 
@@ -102,6 +100,8 @@ Vitrina lee tu `.xcodeproj` en cada corrida (app, target de tests y scheme), cap
 
 | Síntoma | Solución |
 | -- | -- |
+| `no encontré el paquete Vitrina de este proyecto` | Abre el proyecto en Xcode y compila una vez (`⌘B`) para que descargue el paquete. |
+| `zsh: no such file or directory: ./vitrina` | Falta el paso 2: clic derecho en el proyecto → **Vitrina**. |
 | `La captura no generó el manifiesto` | `VitrinaGenerated.swift` no está en el target de tests. Selecciónalo en Xcode y marca tu target de tests en *Target Membership*. |
 | `'X' is inaccessible due to 'private' protection level` | El preview usa un tipo `private`; cámbialo a `internal`. |
 | Aviso de `@Previewable` | Aún no se soporta; usa `.constant(...)`. |
