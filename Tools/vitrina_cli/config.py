@@ -7,6 +7,8 @@ from typing import List, Optional
 OUTPUT_DIRECTORY = ".vitrina"
 GENERATED_FILE = "VitrinaGenerated.swift"
 LAUNCHER_FILE = "vitrina"
+SIMULATOR_NAME = "Vitrina"
+SIMULATOR_MODEL = "iPhone 17 Pro"
 PORT = 8787
 
 
@@ -18,7 +20,6 @@ class VitrinaConfig:
     generated: Path
     scheme: str
     test_target: str
-    destination: str
     project: Optional[Path] = None
     workspace: Optional[Path] = None
     port: int = PORT

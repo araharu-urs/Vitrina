@@ -9,6 +9,7 @@ from . import detector, generator, launcher, recorder, scanner, server, site
 from .config import VitrinaConfig
 from .detector import VitrinaDetectionError
 from .recorder import VitrinaRecordError
+from .simulator import VitrinaSimulatorError
 from .site import VitrinaSiteError
 from .swift_source import SwiftSyntaxError
 
@@ -17,7 +18,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     arguments = _parser().parse_args(argv)
     try:
         arguments.handler(arguments)
-    except (VitrinaDetectionError, VitrinaRecordError, VitrinaSiteError, SwiftSyntaxError) as error:
+    except (VitrinaDetectionError, VitrinaRecordError, VitrinaSimulatorError, VitrinaSiteError, SwiftSyntaxError) as error:
         print(f"vitrina: {error}", file=sys.stderr)
         return 1
     return 0

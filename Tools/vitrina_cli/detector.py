@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import json
 import re
-import subprocess
 from pathlib import Path
 from typing import List, Optional, Tuple
 
@@ -10,7 +8,6 @@ from .config import GENERATED_FILE, VitrinaConfig
 
 APPLICATION = "com.apple.product-type.application"
 UNIT_TEST = "com.apple.product-type.bundle.unit-test"
-FALLBACK_SIMULATOR = "iPhone 17 Pro"
 
 TARGET_BLOCK = re.compile(r"isa = PBXNativeTarget;(.*?)\n\t\t};", re.DOTALL)
 TARGET_NAME = re.compile(r'^\s*name = "?(.+?)"?;$', re.MULTILINE)
@@ -33,7 +30,6 @@ def detect(root: Path) -> VitrinaConfig:
         generated=root / tests / GENERATED_FILE,
         scheme=_scheme(project, app),
         test_target=tests,
-        destination=f"platform=iOS Simulator,name={_simulator()}",
         project=project,
         workspace=_workspace(root),
     )
@@ -87,23 +83,3 @@ def _scheme(project: Path, app: str) -> str:
         return app
     return names[0]
 
-
-def _simulator() -> str:
-    try:
-        output = subprocess.run(
-            ["xcrun", "simctl", "list", "devices", "available", "--json"],
-            capture_output=True, text=True, check=True,
-        ).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return FALLBACK_SIMULATOR
-    devices = json.loads(output).get("devices", {})
-    runtimes = sorted((runtime for runtime in devices if ".iOS-" in runtime), key=_runtime_version, reverse=True)
-    for runtime in runtimes:
-        for device in devices[runtime]:
-            if device["name"].startswith("iPhone"):
-                return device["name"]
-    return FALLBACK_SIMULATOR
-
-
-def _runtime_version(runtime: str) -> Tuple[int, ...]:
-    return tuple(int(part) for part in re.findall(r"\d+", runtime.split(".iOS-")[-1]))

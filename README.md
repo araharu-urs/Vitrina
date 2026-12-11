@@ -70,7 +70,7 @@ python3 ~/Library/Developer/Xcode/DerivedData/<TuApp>-*/SourcePackages/checkouts
 Esto es lo que pasa:
 
 1. Busca tus previews y muestra cuántos encontró: `· 10 previews →`.
-2. Compila y abre el simulador de iPhone para capturar cada componente en Light y Dark. No lo toques ni cierres la terminal. La primera vez tarda unos minutos.
+2. Compila y captura cada componente en Light y Dark en su propio iPhone, *Vitrina iPhone 17 Pro*, en segundo plano. No cierres la terminal. La primera vez crea ese iPhone y tarda unos minutos.
 3. Arma el sitio y abre tu navegador en `http://127.0.0.1:8787`.
 
 El script busca solo el paquete Vitrina de tu proyecto, ya sea que lo instalaste por URL o como paquete local.
@@ -121,7 +121,9 @@ Si prefieres no tocar el código del preview, pon las mismas opciones en un come
 
 Sin el script, los mismos comandos se corren con `python3 <ruta-a-Vitrina>/Tools/vitrina.py --path <carpeta-del-proyecto> run`.
 
-Vitrina lee tu `.xcodeproj` en cada corrida (app, target de tests y scheme), captura en el iPhone más reciente que tengas instalado y guarda todo en `.vitrina/`.
+Vitrina lee tu `.xcodeproj` en cada corrida (app, target de tests y scheme) y guarda todo en `.vitrina/`.
+
+Las capturas se toman en un simulador propio, *Vitrina iPhone 17 Pro*, con el iOS más reciente que tengas instalado. Vitrina lo crea la primera vez, lo enciende sin abrir la app Simulator y lo apaga al terminar, así que no toca los simuladores con los que trabajas. Si la app Simulator ya está abierta, puede mostrar su ventana mientras captura.
 
 ## Problemas comunes
 
@@ -132,7 +134,7 @@ Vitrina lee tu `.xcodeproj` en cada corrida (app, target de tests y scheme), cap
 | `La captura no generó el manifiesto` | `VitrinaGenerated.swift` no está en el target de tests. Selecciónalo en Xcode y marca tu target de tests en *Target Membership*. |
 | `'X' is inaccessible due to 'private' protection level` | El preview usa un tipo `private`; cámbialo a `internal`. |
 | Aviso de `@Previewable` | Aún no se soporta; usa `.constant(...)`. |
-| `Unable to find a device matching…` | Instala un simulador de iPhone en Xcode (*Settings → Components*). |
+| `No hay simuladores de iOS` | Instala la plataforma iOS en Xcode (*Settings → Components*). |
 | `No encontré un proyecto .xcodeproj` | Corre Vitrina en la carpeta del proyecto o usa `--path`. |
 | `No hay una UIWindowScene activa` | Asigna tu app como *Host Application* del target de tests. |
 | `Missing package product 'Vitrina'` | El paquete está abierto en otra ventana de Xcode. Ciérrala y usa *File → Packages → Reset Package Caches*. |
