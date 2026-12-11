@@ -1,5 +1,7 @@
 # Vitrina
 
+![Vitrina: catálogo web de componentes SwiftUI](Docs/vitrina-flyer.jpg)
+
 Catálogo web de tus componentes SwiftUI, generado desde tus `#Preview`, en Light y Dark.
 
 **Requisitos:** iOS 15+ (iPhone y iPad), Xcode 16+, Python 3 (el de macOS). Sin dependencias externas ni archivos de configuración.

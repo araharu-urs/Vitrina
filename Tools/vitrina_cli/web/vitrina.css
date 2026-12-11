@@ -55,12 +55,7 @@ body {
 .vitrina-brand { display: flex; gap: 12px; align-items: center; }
 .vitrina-brand h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
 
-.vitrina-logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #f2994a, #eb5757);
-}
+.vitrina-logo { display: block; width: 40px; height: 40px; }
 
 .vitrina-meta { margin: 0; color: var(--text-muted); font-size: 13px; }
 
