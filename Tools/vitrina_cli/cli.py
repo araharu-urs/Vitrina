@@ -61,7 +61,8 @@ def _scan(arguments: argparse.Namespace) -> None:
     for warning in result.warnings:
         print(f"aviso: {warning}", file=sys.stderr)
     generator.write(config, result)
-    print(f"{config.project.name} · tests: {config.test_target} · {len(result.previews)} previews → {config.generated.relative_to(config.root)}")
+    counts = f"{len(result.previews)} previews ({result.unclassified} sin clasificar, {result.skipped} omitidos)"
+    print(f"{config.project.name} · tests: {config.test_target} · {counts} → {config.generated.relative_to(config.root)}")
     if launcher.write(config) is None:
         print(f"aviso: ya existe una carpeta {config.launcher.name}; no se creó el script ./vitrina", file=sys.stderr)
 

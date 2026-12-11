@@ -2,10 +2,12 @@ const VitrinaState = {
   entries: [],
   query: "",
   appearance: "all",
+  showUnclassified: true,
   category: null,
   selected: null,
 };
 
+const VitrinaUnclassified = "Sin clasificar";
 const VitrinaLabels = { light: "Light", dark: "Dark" };
 const VitrinaCanvasLabels = { light: "Día", dark: "Noche" };
 
@@ -38,6 +40,18 @@ function bindVitrinaControls() {
       renderVitrina();
     });
   });
+  const unclassified = document.getElementById("vitrina-unclassified");
+  document.getElementById("vitrina-unclassified-toggle").hidden =
+    !VitrinaState.entries.some((entry) => entry.category === VitrinaUnclassified);
+  unclassified.addEventListener("change", () => {
+    VitrinaState.showUnclassified = unclassified.checked;
+    const current = VitrinaState.selected ? VitrinaState.selected.category : VitrinaState.category;
+    if (!VitrinaState.showUnclassified && current === VitrinaUnclassified) {
+      location.hash = "";
+      return;
+    }
+    renderVitrina();
+  });
   window.addEventListener("hashchange", applyVitrinaRoute);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && VitrinaState.selected) {
@@ -69,7 +83,11 @@ function vitrinaCategoryFor(anchor) {
 }
 
 function filteredVitrinaEntries() {
-  return VitrinaState.entries.filter((entry) => matchesVitrinaQuery(entry) && visibleVitrinaSnapshots(entry).length > 0);
+  return VitrinaState.entries.filter((entry) =>
+    (VitrinaState.showUnclassified || entry.category !== VitrinaUnclassified) &&
+    matchesVitrinaQuery(entry) &&
+    visibleVitrinaSnapshots(entry).length > 0
+  );
 }
 
 function matchesVitrinaQuery(entry) {
@@ -89,7 +107,9 @@ function groupVitrinaEntries(entries) {
     if (!groups.has(entry.category)) groups.set(entry.category, []);
     groups.get(entry.category).push(entry);
   });
-  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b, "es"));
+  return [...groups.entries()].sort(([a], [b]) =>
+    (a === VitrinaUnclassified) - (b === VitrinaUnclassified) || a.localeCompare(b, "es")
+  );
 }
 
 function renderVitrina() {

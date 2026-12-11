@@ -18,6 +18,10 @@ Al dar clic en un componente se abre en un lienzo, con Día y Noche lado a lado:
 
 ![Lienzo con una pantalla en Día y Noche](Docs/Evidencia/10-lienzo.png)
 
+Los previews sin `.vitrina(...)` aparecen en **Sin clasificar**, y el interruptor de arriba los muestra u oculta:
+
+![Sección Sin clasificar con su interruptor](Docs/Evidencia/12-sin-clasificar.png)
+
 Más capturas (filtros, búsqueda y vista en celular) en [Docs/Evidencia](Docs/Evidencia/README.md).
 
 ## Primera vez en un proyecto
@@ -29,6 +33,8 @@ Más capturas (filtros, búsqueda y vista en celular) en [Docs/Evidencia](Docs/E
 | 3 | Clic derecho en el ícono azul del proyecto → **Vitrina**. Crea el archivo `vitrina`; súbelo a git. | Xcode, panel izquierdo (`⌘1`) |
 
 Agrega `.vitrina/` a tu `.gitignore`. Ahí Vitrina guarda las capturas y la compilación, que no deben subirse a git.
+
+Los `#Preview` que no tengan `.vitrina(...)` también aparecen, en la sección **Sin clasificar** al final del catálogo. Si un preview usa algo `private` de su archivo, Vitrina no puede copiarlo: lo omite y te avisa en la terminal.
 
 ```swift
 #Preview("Primario") {
@@ -56,7 +62,7 @@ Agrega `.vitrina/` a tu `.gitignore`. Ahí Vitrina guarda las capturas y la comp
 ## El catálogo
 
 - A la izquierda, **Todos** y las categorías: elige una para ver solo esos componentes.
-- Arriba, el buscador (por nombre, tag o archivo) y los filtros **Ambas / Light / Dark**.
+- Arriba, el buscador (por nombre, tag o archivo), los filtros **Ambas / Light / Dark** y el interruptor **Sin clasificar**, que muestra u oculta los previews sin `.vitrina(...)`.
 - Clic en un componente para abrirlo en el lienzo, con su versión de **Día** y de **Noche** lado a lado. Vuelve con **← categoría** o con `Esc`.
 - Clic en la ruta del archivo para copiarla y buscarla en Xcode.
 
@@ -109,7 +115,8 @@ Las capturas se toman en un simulador propio, *Vitrina iPhone 17 Pro*, con el iO
 | `no encontré el paquete Vitrina de este proyecto` | Abre el proyecto en Xcode y compila una vez (`⌘B`) para que descargue el paquete. |
 | `zsh: no such file or directory: ./vitrina` | Falta el paso 3 de *Primera vez en un proyecto*: clic derecho en el proyecto → **Vitrina**. |
 | `La captura no generó el manifiesto` | `VitrinaGenerated.swift` no está en el target de tests. Selecciónalo en Xcode y marca tu target de tests en *Target Membership*. |
-| `'X' is inaccessible due to 'private' protection level` | El preview usa un tipo `private`; cámbialo a `internal`. |
+| `aviso: … usa X, que es private en su archivo; se omite` | El preview usa algo `private` o `fileprivate`. Cámbialo a `internal` para verlo en Vitrina. |
+| `'X' is inaccessible due to 'private' protection level` | Vitrina no detectó el `private`. Cambia `X` a `internal`. |
 | Aviso de `@Previewable` | Aún no se soporta; usa `.constant(...)`. |
 | `El puerto 8787 está ocupado` | Hay otro catálogo abierto. Ve a esa terminal, presiona `Ctrl+C` y vuelve a correr `./vitrina run`. |
 | `No hay simuladores de iOS` | Instala la plataforma iOS en Xcode (*Settings → Components*). |

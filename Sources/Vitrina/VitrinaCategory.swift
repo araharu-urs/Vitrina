@@ -25,4 +25,6 @@ public extension VitrinaCategory {
     static let login: VitrinaCategory = "Login"
     static let screen: VitrinaCategory = "Pantallas"
     static let other: VitrinaCategory = "Otros"
+    /// La usa Vitrina para los `#Preview` sin `.vitrina(...)`. El catálogo permite ocultarlos.
+    static let unclassified: VitrinaCategory = "Sin clasificar"
 }

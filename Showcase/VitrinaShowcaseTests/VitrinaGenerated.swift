@@ -50,6 +50,19 @@ enum VitrinaGenerated {
             .vitrina(category: .container, tags: ["card"])
         },
         VitrinaEntry(
+            id: "vitrinabadge-insignias",
+            name: "Insignias",
+            file: "VitrinaShowcase/DesignSystem/Feedback/VitrinaBadge.swift",
+            line: 16,
+            metadata: VitrinaMetadata(category: .unclassified)
+        ) {
+            HStack {
+                VitrinaBadge(text: "Nuevo")
+                VitrinaBadge(text: "Pro")
+            }
+            .padding()
+        },
+        VitrinaEntry(
             id: "vitrinabanner-banner-nocturno",
             name: "Banner nocturno",
             file: "VitrinaShowcase/DesignSystem/Feedback/VitrinaBanner.swift",

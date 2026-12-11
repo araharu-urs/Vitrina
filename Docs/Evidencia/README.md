@@ -46,4 +46,12 @@ Capturas del catálogo web generado al correr `./vitrina run` sobre la app `Show
 
 ![Lienzo de un botón en tema oscuro](11-lienzo-tema-oscuro.png)
 
+## 12. Previews sin `.vitrina(...)` en *Sin clasificar*
+
+![Sección Sin clasificar](12-sin-clasificar.png)
+
+## 13. Interruptor *Sin clasificar* apagado
+
+![Sin clasificar oculto](13-sin-clasificar-oculto.png)
+
 Para actualizarlas, vuelve a correr Vitrina y reemplaza cada imagen con el mismo nombre, en PNG.
