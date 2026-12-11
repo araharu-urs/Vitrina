@@ -81,7 +81,32 @@ El script busca solo el paquete Vitrina de tu proyecto, ya sea que lo instalaste
 - Clic en un componente para abrirlo en el lienzo, con su versión de **Día** y de **Noche** lado a lado. Vuelve con **← categoría** o con `Esc`.
 - Clic en la ruta del archivo para copiarla y buscarla en Xcode.
 
-Para cerrarlo, presiona `Ctrl+C` en la terminal. Cada vez que cambies un componente, vuelve a correr `./vitrina run`; el paso 2 ya no se repite.
+Para cerrarlo, presiona `Ctrl+C` en la terminal.
+
+## Actualizar
+
+### Cuando agregas o cambias pantallas y componentes
+
+1. Marca los previews nuevos con `.vitrina(category:)`, como en el paso 1 de *Uso*.
+2. Si el catálogo anterior sigue abierto, ve a su terminal y presiona `Ctrl+C`.
+3. Desde la carpeta del proyecto:
+   ```bash
+   ./vitrina run
+   ```
+
+Vitrina vuelve a buscar los previews y reemplaza todas las capturas anteriores, así que el catálogo siempre muestra el código actual. No hace falta compilar en Xcode ni repetir el paso 2. Si ya tenías la pestaña del catálogo abierta, recárgala.
+
+### Cuando sale una versión nueva de Vitrina
+
+Recompilar tu app no actualiza Vitrina: el script usa la copia del paquete que Xcode descargó.
+
+1. Si el catálogo sigue abierto, presiona `Ctrl+C` en su terminal.
+2. En Xcode: *File → Packages → Update to Latest Package Versions*.
+3. Revisa en el panel izquierdo, en *Package Dependencies*, que Vitrina muestre la versión nueva.
+4. Compila una vez (`⌘B`).
+5. Corre `./vitrina run`.
+
+Si la versión no cambia, usa *File → Packages → Reset Package Caches* y repite desde el paso 2.
 
 ## Opciones
 
@@ -134,6 +159,7 @@ Las capturas se toman en un simulador propio, *Vitrina iPhone 17 Pro*, con el iO
 | `La captura no generó el manifiesto` | `VitrinaGenerated.swift` no está en el target de tests. Selecciónalo en Xcode y marca tu target de tests en *Target Membership*. |
 | `'X' is inaccessible due to 'private' protection level` | El preview usa un tipo `private`; cámbialo a `internal`. |
 | Aviso de `@Previewable` | Aún no se soporta; usa `.constant(...)`. |
+| `El puerto 8787 está ocupado` | Hay otro catálogo abierto. Ve a esa terminal, presiona `Ctrl+C` y vuelve a correr `./vitrina run`. |
 | `No hay simuladores de iOS` | Instala la plataforma iOS en Xcode (*Settings → Components*). |
 | `No encontré un proyecto .xcodeproj` | Corre Vitrina en la carpeta del proyecto o usa `--path`. |
 | `No hay una UIWindowScene activa` | Asigna tu app como *Host Application* del target de tests. |
