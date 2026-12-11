@@ -53,6 +53,14 @@ function applyVitrinaRoute() {
   VitrinaState.category = entry ? entry.category : vitrinaCategoryFor(route);
   renderVitrina();
   window.scrollTo(0, 0);
+  animateVitrinaCatalog();
+}
+
+function animateVitrinaCatalog() {
+  const catalog = document.getElementById("vitrina-catalog");
+  catalog.classList.remove("is-entering");
+  void catalog.offsetWidth;
+  catalog.classList.add("is-entering");
 }
 
 function vitrinaCategoryFor(anchor) {
