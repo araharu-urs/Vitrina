@@ -1,10 +1,10 @@
 # Evidencia
 
-Capturas del catálogo web generado al correr `vitrina.py run` sobre la app `Showcase` (10 previews, iPhone 17 Pro, iOS 26.5).
+Capturas del catálogo web generado al correr `./vitrina run` sobre la app `Showcase` (10 previews, iPhone 17 Pro, iOS 26.5).
 
 ## 1. Ejecución
 
-![Salida de vitrina.py run](01-terminal.png)
+![Salida de ./vitrina run](01-terminal.png)
 
 ## 2. Catálogo con Light y Dark lado a lado
 

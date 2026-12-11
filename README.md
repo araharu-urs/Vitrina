@@ -28,6 +28,8 @@ Más capturas (filtros, búsqueda y vista en celular) en [Docs/Evidencia](Docs/E
 | 2 | Agrega `.vitrina(category:)` al final de cada `#Preview` que quieras ver en el catálogo. La categoría es el grupo donde aparecerá: elige una de la lista (`.button`, `.text`, `.input`, `.container`, `.list`, `.navigation`, `.feedback`, `.media`, `.login`, `.screen`, `.other`) o escribe la tuya entre comillas, por ejemplo `"Tarjetas"`. | Tu código |
 | 3 | Clic derecho en el ícono azul del proyecto → **Vitrina**. Crea el archivo `vitrina`; súbelo a git. | Xcode, panel izquierdo (`⌘1`) |
 
+Agrega `.vitrina/` a tu `.gitignore`. Ahí Vitrina guarda las capturas y la compilación, que no deben subirse a git.
+
 ```swift
 #Preview("Primario") {
     PrimaryButton(title: "Continuar")
