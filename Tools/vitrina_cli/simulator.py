@@ -26,7 +26,7 @@ class VitrinaSimulator:
 
 
 def prepare() -> VitrinaSimulator:
-    """Crea la primera vez el iPhone de Vitrina y lo enciende sin abrir la app Simulator."""
+    """Creates the Vitrina iPhone the first time and boots it without opening the Simulator app."""
     runtime = _newest_ios_runtime()
     device = _existing_device(runtime) or _create_device(runtime)
     was_booted = device["state"] == "Booted"
@@ -46,7 +46,7 @@ def _newest_ios_runtime() -> Dict[str, Any]:
         if runtime.get("isAvailable") and ".iOS-" in runtime["identifier"]
     ]
     if not runtimes:
-        raise VitrinaSimulatorError("No hay simuladores de iOS. Instálalos en Xcode: Settings → Components.")
+        raise VitrinaSimulatorError("No iOS simulators. Install them in Xcode: Settings → Components.")
     return max(runtimes, key=_version)
 
 
@@ -64,11 +64,11 @@ def _create_device(runtime: Dict[str, Any]) -> Dict[str, Any]:
         if device_type.get("productFamily") == "iPhone"
     ]
     if not iphones:
-        raise VitrinaSimulatorError(f"{runtime['name']} no tiene modelos de iPhone disponibles.")
+        raise VitrinaSimulatorError(f"{runtime['name']} has no iPhone models available.")
     model = next((device_type for device_type in iphones if device_type["name"] == SIMULATOR_MODEL), iphones[0])
     name = f"{SIMULATOR_NAME} {model['name']}"
     udid = _simctl("create", name, model["identifier"], runtime["identifier"]).strip()
-    print(f"Creé el simulador {name} ({runtime['name']}) para las capturas de Vitrina")
+    print(f"Created the {name} simulator ({runtime['name']}) for Vitrina captures")
     return {"udid": udid, "name": name, "state": "Shutdown"}
 
 
@@ -80,8 +80,8 @@ def _simctl(*arguments: str, check: bool = True) -> str:
     try:
         result = subprocess.run(["xcrun", "simctl", *arguments], capture_output=True, text=True, check=check)
     except OSError as error:
-        raise VitrinaSimulatorError(f"No pude ejecutar xcrun simctl: {error}") from error
+        raise VitrinaSimulatorError(f"Could not run xcrun simctl: {error}") from error
     except subprocess.CalledProcessError as error:
         detail = (error.stderr or error.stdout or "").strip()
-        raise VitrinaSimulatorError(f"xcrun simctl {arguments[0]} falló: {detail}") from error
+        raise VitrinaSimulatorError(f"xcrun simctl {arguments[0]} failed: {detail}") from error
     return result.stdout

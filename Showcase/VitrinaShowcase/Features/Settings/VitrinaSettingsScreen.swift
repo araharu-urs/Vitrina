@@ -7,16 +7,16 @@ struct VitrinaSettingsScreen: View {
 
     var body: some View {
         List {
-            Section("Preferencias") {
-                Toggle("Notificaciones", isOn: $notifications)
-                Toggle("Catálogo en Dark", isOn: $darkCatalog)
+            Section("Preferences") {
+                Toggle("Notifications", isOn: $notifications)
+                Toggle("Dark catalog", isOn: $darkCatalog)
             }
-            Section("Cuenta") {
+            Section("Account") {
                 row("Plan", value: "Pro")
-                row("Versión", value: "0.1.0")
+                row("Version", value: "0.1.0")
             }
         }
-        .navigationTitle("Ajustes")
+        .navigationTitle("Settings")
     }
 
     private func row(_ title: String, value: String) -> some View {
@@ -28,7 +28,7 @@ struct VitrinaSettingsScreen: View {
     }
 }
 
-#Preview("Ajustes") {
+#Preview("Settings") {
     NavigationView {
         VitrinaSettingsScreen()
     }

@@ -10,7 +10,7 @@ class SwiftSyntaxError(Exception):
 
 
 def mask(source: str) -> str:
-    """Devuelve el código con comentarios y literales de texto en blanco, conservando posiciones."""
+    """Returns the code with comments and string literals blanked out, keeping positions."""
     masker = _VitrinaMasker(source)
     masker.code(0, inside_interpolation=False)
     return "".join(masker.output)
@@ -27,7 +27,7 @@ def matching_bracket(masked: str, opener: int) -> int:
             depth -= 1
             if depth == 0:
                 return index
-    raise SwiftSyntaxError(f"'{masked[opener]}' sin cerrar")
+    raise SwiftSyntaxError(f"unclosed '{masked[opener]}'")
 
 
 def skip_whitespace(masked: str, index: int) -> int:

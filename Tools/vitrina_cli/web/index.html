@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,20 +17,20 @@
       </div>
     </div>
     <div class="vitrina-controls">
-      <input id="vitrina-search" type="search" placeholder="Buscar por nombre, tag o archivo" autocomplete="off">
-      <div class="vitrina-segmented" role="radiogroup" aria-label="Apariencia">
-        <button type="button" data-appearance="all" aria-pressed="true">Ambas</button>
+      <input id="vitrina-search" type="search" placeholder="Search by name, tag or file" autocomplete="off">
+      <div class="vitrina-segmented" role="radiogroup" aria-label="Appearance">
+        <button type="button" data-appearance="all" aria-pressed="true">Both</button>
         <button type="button" data-appearance="light" aria-pressed="false">Light</button>
         <button type="button" data-appearance="dark" aria-pressed="false">Dark</button>
       </div>
       <label class="vitrina-toggle" id="vitrina-unclassified-toggle">
         <input id="vitrina-unclassified" type="checkbox" role="switch" checked>
-        <span>Sin clasificar</span>
+        <span>Unclassified</span>
       </label>
     </div>
   </header>
   <div class="vitrina-layout">
-    <nav id="vitrina-categories" class="vitrina-categories" aria-label="Categorías"></nav>
+    <nav id="vitrina-categories" class="vitrina-categories" aria-label="Categories"></nav>
     <main id="vitrina-catalog" class="vitrina-catalog"></main>
   </div>
   <script src="vitrina.js"></script>

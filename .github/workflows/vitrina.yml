@@ -12,15 +12,15 @@ concurrency:
 
 jobs:
   package:
-    name: Paquete (iOS Simulator)
+    name: Package (iOS Simulator)
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
-      - name: Compilar Vitrina y VitrinaRecorder
+      - name: Build Vitrina and VitrinaRecorder
         run: xcodebuild -scheme Vitrina-Package -destination 'generic/platform=iOS Simulator' build -quiet
 
   catalog:
-    name: Catálogo del Showcase
+    name: Showcase catalog
     runs-on: macos-26
     needs: package
     defaults:
@@ -33,13 +33,13 @@ jobs:
           path: Showcase/.vitrina/DerivedData
           key: vitrina-deriveddata-${{ runner.os }}-${{ hashFiles('Package.swift', 'Sources/**', 'Showcase/**/*.swift', 'Showcase/**/project.pbxproj') }}
           restore-keys: vitrina-deriveddata-${{ runner.os }}-
-      - name: Escanear previews
+      - name: Scan previews
         run: python3 ../Tools/vitrina.py scan
-      - name: Capturar en el simulador
+      - name: Capture in the simulator
         run: python3 ../Tools/vitrina.py record
-      - name: Armar el sitio
+      - name: Build the site
         run: python3 ../Tools/vitrina.py build
       - uses: actions/upload-artifact@v4
         with:
-          name: vitrina-catalogo
+          name: vitrina-catalog
           path: Showcase/.vitrina/site

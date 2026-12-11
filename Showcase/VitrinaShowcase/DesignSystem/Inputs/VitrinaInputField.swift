@@ -28,14 +28,14 @@ struct VitrinaInputField: View {
     }
 }
 
-#Preview("Campo de texto") {
-    VitrinaInputField(label: "Correo", placeholder: "nombre@correo.com", text: .constant("ana@vitrina.mx"))
+#Preview("Text field") {
+    VitrinaInputField(label: "Email", placeholder: "name@email.com", text: .constant("ana@vitrina.dev"))
         .padding()
         .vitrina(category: .input, tags: ["textfield"])
 }
 
 // #Vitrina(category: .input, tags: ["securefield", "placeholder"])
-#Preview("Campo vacío") {
-    VitrinaInputField(label: "Contraseña", placeholder: "Mínimo 8 caracteres", text: .constant(""), isSecure: true)
+#Preview("Empty field") {
+    VitrinaInputField(label: "Password", placeholder: "At least 8 characters", text: .constant(""), isSecure: true)
         .padding()
 }

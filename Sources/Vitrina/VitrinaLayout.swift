@@ -1,11 +1,11 @@
 import CoreGraphics
 
-/// Tamaño del lienzo con el que se captura un componente.
+/// Canvas size a component is captured with.
 public enum VitrinaLayout: Hashable, Sendable {
-    /// El tamaño que el componente pide, con el ancho del dispositivo como límite.
+    /// The size the component asks for, capped at the device width.
     case sizeThatFits
-    /// La pantalla completa del simulador. Ideal para pantallas y flujos.
+    /// The full simulator screen. Best for screens and flows.
     case device
-    /// Un tamaño exacto en puntos.
+    /// An exact size in points.
     case fixed(width: CGFloat, height: CGFloat)
 }

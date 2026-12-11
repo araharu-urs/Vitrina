@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Apariencia del sistema con la que se captura un componente.
+/// System appearance a component is captured in.
 public enum VitrinaAppearance: String, CaseIterable, Hashable, Sendable {
     case light
     case dark

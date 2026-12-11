@@ -33,20 +33,20 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="vitrina.py", description="Catálogo web de componentes SwiftUI.")
-    parser.add_argument("--path", type=Path, default=Path("."), help="carpeta del .xcodeproj (por defecto, la actual)")
+    parser = argparse.ArgumentParser(prog="vitrina.py", description="Web catalog of SwiftUI components.")
+    parser.add_argument("--path", type=Path, default=Path("."), help="folder of the .xcodeproj (defaults to the current one)")
     commands = parser.add_subparsers(dest="command", required=True)
 
-    commands.add_parser("scan", help="genera VitrinaGenerated.swift").set_defaults(handler=_scan)
-    commands.add_parser("record", help="captura en el simulador").set_defaults(handler=_record)
-    commands.add_parser("build", help="arma el sitio estático").set_defaults(handler=_build)
+    commands.add_parser("scan", help="generates VitrinaGenerated.swift").set_defaults(handler=_scan)
+    commands.add_parser("record", help="captures in the simulator").set_defaults(handler=_record)
+    commands.add_parser("build", help="builds the static site").set_defaults(handler=_build)
 
-    serve = commands.add_parser("serve", help="sirve el sitio en local")
-    serve.add_argument("--no-open", action="store_true", help="no abrir el navegador")
+    serve = commands.add_parser("serve", help="serves the site locally")
+    serve.add_argument("--no-open", action="store_true", help="do not open the browser")
     serve.set_defaults(handler=_serve)
 
     run = commands.add_parser("run", help="scan + record + build + serve")
-    run.add_argument("--no-open", action="store_true", help="no abrir el navegador")
+    run.add_argument("--no-open", action="store_true", help="do not open the browser")
     run.set_defaults(handler=_run)
     return parser
 
@@ -59,12 +59,12 @@ def _scan(arguments: argparse.Namespace) -> None:
     config = _config(arguments)
     result = scanner.scan(config)
     for warning in result.warnings:
-        print(f"aviso: {warning}", file=sys.stderr)
+        print(f"warning: {warning}", file=sys.stderr)
     generator.write(config, result)
-    counts = f"{len(result.previews)} previews ({result.unclassified} sin clasificar, {result.skipped} omitidos)"
+    counts = f"{len(result.previews)} previews ({result.unclassified} unclassified, {result.skipped} skipped)"
     print(f"{config.project.name} · tests: {config.test_target} · {counts} → {config.generated.relative_to(config.root)}")
     if launcher.write(config) is None:
-        print(f"aviso: ya existe una carpeta {config.launcher.name}; no se creó el script ./vitrina", file=sys.stderr)
+        print(f"warning: a folder named {config.launcher.name} already exists; the ./vitrina script was not created", file=sys.stderr)
 
 
 def _record(arguments: argparse.Namespace) -> None:
@@ -73,7 +73,7 @@ def _record(arguments: argparse.Namespace) -> None:
 
 def _build(arguments: argparse.Namespace) -> None:
     path = site.build(_config(arguments))
-    print(f"Sitio listo en {path}")
+    print(f"Site ready at {path}")
 
 
 def _serve(arguments: argparse.Namespace) -> None:

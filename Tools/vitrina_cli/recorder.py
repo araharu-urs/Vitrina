@@ -13,16 +13,16 @@ class VitrinaRecordError(Exception):
 
 def record(config: VitrinaConfig) -> None:
     device = simulator.prepare()
-    print(f"Capturando en {device.name} · {device.runtime}, sin abrir la app Simulator")
+    print(f"Capturing on {device.name} · {device.runtime}, without opening the Simulator app")
     try:
         command = _command(config, device.destination)
         print("$ " + " ".join(command))
         if subprocess.run(command, cwd=config.root).returncode != 0:
-            raise VitrinaRecordError("xcodebuild falló. Revisa la salida de arriba.")
+            raise VitrinaRecordError("xcodebuild failed. Check the output above.")
     finally:
         simulator.release(device)
     if not (config.capture_directory / "vitrina-manifest.json").exists():
-        raise VitrinaRecordError(f"La captura no generó el manifiesto en {config.capture_directory}")
+        raise VitrinaRecordError(f"The capture did not produce a manifest in {config.capture_directory}")
 
 
 def _command(config: VitrinaConfig, destination: str) -> List[str]:

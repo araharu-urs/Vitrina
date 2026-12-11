@@ -35,14 +35,14 @@ struct VitrinaButton: View {
     }
 }
 
-#Preview("Primario") {
-    VitrinaButton(title: "Continuar")
+#Preview("Primary") {
+    VitrinaButton(title: "Continue")
         .padding()
-        .vitrina(category: .button, tags: ["cta", "primario"])
+        .vitrina(category: .button, tags: ["cta", "primary"])
 }
 
-// #Vitrina(category: .button, tags: ["secundario"])
-#Preview("Secundario") {
-    VitrinaButton(title: "Ahora no", style: .secondary)
+// #Vitrina(category: .button, tags: ["secondary"])
+#Preview("Secondary") {
+    VitrinaButton(title: "Not now", style: .secondary)
         .padding()
 }

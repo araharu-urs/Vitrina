@@ -19,9 +19,9 @@ class VitrinaDetectionError(Exception):
 
 
 def detect(root: Path) -> VitrinaConfig:
-    """Lee el proyecto de Xcode que hay en `root` y arma la configuración de Vitrina."""
+    """Reads the Xcode project in `root` and builds the Vitrina configuration."""
     root = root.resolve()
-    project = _single(root, "*.xcodeproj", "proyecto .xcodeproj")
+    project = _single(root, "*.xcodeproj", ".xcodeproj project")
     app, tests = _targets(project)
     return VitrinaConfig(
         root=root,
@@ -38,10 +38,10 @@ def detect(root: Path) -> VitrinaConfig:
 def _single(root: Path, pattern: str, description: str) -> Path:
     matches = sorted(root.glob(pattern))
     if not matches:
-        raise VitrinaDetectionError(f"No encontré un {description} en {root}")
+        raise VitrinaDetectionError(f"No {description} found in {root}")
     if len(matches) > 1:
         names = ", ".join(match.name for match in matches)
-        raise VitrinaDetectionError(f"Hay varios ({names}); corre Vitrina en la carpeta de uno solo")
+        raise VitrinaDetectionError(f"Found several ({names}); run Vitrina in the folder of just one")
     return matches[0]
 
 
@@ -61,9 +61,9 @@ def _targets(project: Path) -> Tuple[str, str]:
     apps = [name for name, product in targets if product == APPLICATION]
     tests = [name for name, product in targets if product == UNIT_TEST]
     if not apps:
-        raise VitrinaDetectionError(f"{project.name} no tiene un target de app")
+        raise VitrinaDetectionError(f"{project.name} has no app target")
     if not tests:
-        raise VitrinaDetectionError(f"{project.name} no tiene un target de Unit Tests; agrégalo con la app como Host Application")
+        raise VitrinaDetectionError(f"{project.name} has no Unit Tests target; add one with the app as its Host Application")
     for test in tests:
         for app in apps:
             if test == f"{app}Tests":

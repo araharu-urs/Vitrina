@@ -1,13 +1,13 @@
 import Foundation
 
-/// Errores que pueden detener una captura.
+/// Errors that can stop a capture.
 public enum VitrinaRecorderError: LocalizedError {
     case missingWindowScene
 
     public var errorDescription: String? {
         switch self {
         case .missingWindowScene:
-            "No hay una UIWindowScene activa. El target de tests necesita la app como Host Application."
+            "There is no active UIWindowScene. The test target needs the app as its Host Application."
         }
     }
 }

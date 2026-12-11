@@ -1,13 +1,13 @@
 import SwiftUI
 
 public extension View {
-    /// Marca el `#Preview` que lo contiene para publicarlo en el catálogo de Vitrina.
+    /// Tags the enclosing `#Preview` so it is published in the Vitrina catalog with this category.
     ///
-    /// No altera la vista: `vitrina.py scan` lo lee del código fuente.
+    /// It does not change the view: `vitrina.py scan` reads it from the source code.
     ///
     /// ```swift
-    /// #Preview("Primario") {
-    ///     PrimaryButton(title: "Continuar")
+    /// #Preview("Primary") {
+    ///     PrimaryButton(title: "Continue")
     ///         .vitrina(category: .button, tags: ["cta"])
     /// }
     /// ```

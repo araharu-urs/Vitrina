@@ -76,12 +76,12 @@ def _previews(path: Path, source: str, masked: str, result: VitrinaScan) -> Iter
         try:
             preview = _preview(path, source, masked, match.end(), line, marker)
         except SwiftSyntaxError as error:
-            result.warnings.append(f"{location}: no se pudo leer el preview ({error})")
+            result.warnings.append(f"{location}: could not read the preview ({error})")
             result.skipped += 1
             continue
         reason = _skip_reason(preview, symbols)
         if reason:
-            result.warnings.append(f"{location}: '{preview.name}' {reason}; se omite")
+            result.warnings.append(f"{location}: '{preview.name}' {reason}; skipped")
             result.skipped += 1
             continue
         yield preview
@@ -89,11 +89,11 @@ def _previews(path: Path, source: str, masked: str, result: VitrinaScan) -> Iter
 
 def _skip_reason(preview: VitrinaPreview, symbols: Set[str]) -> Optional[str]:
     if "@Previewable" in preview.body:
-        return "usa @Previewable, aún no soportado"
+        return "uses @Previewable, not supported yet"
     body = mask(preview.body)
     used = sorted(symbol for symbol in symbols if re.search(rf"\b{re.escape(symbol)}\b", body))
     if used:
-        return f"usa {', '.join(used)}, que es private en su archivo (cámbialo a internal para verlo en Vitrina)"
+        return f"uses {', '.join(used)}, which is private to its file (make it internal to see it in Vitrina)"
     return None
 
 
@@ -116,7 +116,7 @@ def _preview(path: Path, source: str, masked: str, index: int, line: int, marker
         arguments = source[index + 1:close]
         index = skip_whitespace(masked, close + 1)
     if index >= len(masked) or masked[index] != "{":
-        raise SwiftSyntaxError("falta el cuerpo { }")
+        raise SwiftSyntaxError("missing body { }")
     close = matching_bracket(masked, index)
     metadata = marker if marker is not None else _modifier_arguments(source, masked, index, close)
     classified = metadata is not None

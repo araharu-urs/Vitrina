@@ -18,8 +18,8 @@ struct VitrinaHeading: View {
     }
 }
 
-// #Vitrina(category: .text, tags: ["titulo"])
-#Preview("Encabezado") {
-    VitrinaHeading(title: "Vitrina", subtitle: "Todos los componentes en un solo lugar.")
+// #Vitrina(category: .text, tags: ["title"])
+#Preview("Heading") {
+    VitrinaHeading(title: "Vitrina", subtitle: "Every component in one place.")
         .padding()
 }

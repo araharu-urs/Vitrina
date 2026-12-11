@@ -7,20 +7,20 @@ struct VitrinaLoginScreen: View {
 
     var body: some View {
         VStack(spacing: 24) {
-            VitrinaHeading(title: "Bienvenido", subtitle: "Inicia sesión para ver el catálogo.")
+            VitrinaHeading(title: "Welcome", subtitle: "Sign in to see the catalog.")
             VStack(spacing: 16) {
-                VitrinaInputField(label: "Correo", placeholder: "nombre@correo.com", text: $email)
-                VitrinaInputField(label: "Contraseña", placeholder: "Mínimo 8 caracteres", text: $password, isSecure: true)
+                VitrinaInputField(label: "Email", placeholder: "name@email.com", text: $email)
+                VitrinaInputField(label: "Password", placeholder: "At least 8 characters", text: $password, isSecure: true)
             }
-            VitrinaButton(title: "Entrar")
-            VitrinaButton(title: "Crear cuenta", style: .secondary)
+            VitrinaButton(title: "Sign in")
+            VitrinaButton(title: "Create account", style: .secondary)
             Spacer()
         }
         .padding(24)
     }
 }
 
-// #Vitrina(category: .login, tags: ["pantalla", "textfield"], layout: .device)
+// #Vitrina(category: .login, tags: ["screen", "textfield"], layout: .device)
 #Preview("Login") {
     VitrinaLoginScreen()
 }

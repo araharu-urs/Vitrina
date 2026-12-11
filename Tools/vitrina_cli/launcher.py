@@ -10,7 +10,7 @@ SOURCE = Path(__file__).resolve().parent / "vitrina.sh"
 
 
 def write(config: VitrinaConfig) -> Optional[Path]:
-    """Copia el script `vitrina` a la raíz del proyecto para correr `./vitrina run`."""
+    """Copies the `vitrina` script to the project root so `./vitrina run` works."""
     target = config.launcher
     if target.is_dir():
         return None

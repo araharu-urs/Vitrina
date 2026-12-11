@@ -6,9 +6,9 @@ enum VitrinaPluginError: Error, CustomStringConvertible {
     var description: String {
         switch self {
         case let .commandFailed(command, status):
-            let message = "vitrina.py \(command) terminó con código \(status)"
+            let message = "vitrina.py \(command) exited with code \(status)"
             guard Self.unsandboxedCommands.contains(where: command.contains) else { return message }
-            return message + ". \(command) necesita salir del sandbox: usa `swift package --disable-sandbox vitrina \(command)` o `python3 Tools/vitrina.py \(command)`."
+            return message + ". \(command) needs to run outside the sandbox: use `swift package --disable-sandbox vitrina \(command)` or `python3 Tools/vitrina.py \(command)`."
         }
     }
 }

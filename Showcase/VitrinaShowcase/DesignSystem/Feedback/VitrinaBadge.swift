@@ -13,9 +13,9 @@ struct VitrinaBadge: View {
     }
 }
 
-#Preview("Insignias") {
+#Preview("Badges") {
     HStack {
-        VitrinaBadge(text: "Nuevo")
+        VitrinaBadge(text: "New")
         VitrinaBadge(text: "Pro")
     }
     .padding()

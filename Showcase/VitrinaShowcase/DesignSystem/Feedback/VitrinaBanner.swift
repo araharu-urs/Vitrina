@@ -19,8 +19,8 @@ struct VitrinaBanner: View {
     }
 }
 
-#Preview("Banner nocturno") {
-    VitrinaBanner(message: "Catálogo actualizado")
+#Preview("Night banner") {
+    VitrinaBanner(message: "Catalog updated")
         .padding()
-        .vitrina(category: .feedback, tags: ["solo-dark"], appearances: [.dark])
+        .vitrina(category: .feedback, tags: ["dark-only"], appearances: [.dark])
 }

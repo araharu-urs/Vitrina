@@ -2,9 +2,9 @@ import Foundation
 import UIKit
 import Vitrina
 
-/// Captura las entradas del catálogo en el simulador y escribe las imágenes junto con `vitrina-manifest.json`.
+/// Captures the catalog entries in the simulator and writes the images along with `vitrina-manifest.json`.
 ///
-/// Se ejecuta desde el test que `vitrina.py scan` genera en el target de tests de la app.
+/// Runs from the test that `vitrina.py scan` generates in the app's test target.
 @MainActor
 public struct VitrinaRecorder {
     private let store: VitrinaStore

@@ -16,7 +16,7 @@ class VitrinaSiteError(Exception):
 def build(config: VitrinaConfig) -> Path:
     capture = config.capture_directory
     if not (capture / MANIFEST).exists():
-        raise VitrinaSiteError(f"No hay captura en {capture}. Ejecuta primero: vitrina.py record")
+        raise VitrinaSiteError(f"No capture in {capture}. Run first: ./vitrina record")
     site = config.site_directory
     if site.exists():
         shutil.rmtree(site)

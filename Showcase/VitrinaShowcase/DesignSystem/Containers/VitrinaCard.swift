@@ -21,9 +21,9 @@ struct VitrinaCard<Content: View>: View {
     }
 }
 
-#Preview("Tarjeta") {
+#Preview("Card") {
     VitrinaCard(title: "Plan Pro", systemImage: "star.fill") {
-        Text("Incluye todos los componentes y capturas en Light y Dark.")
+        Text("Includes every component, captured in Light and Dark.")
     }
     .padding()
     .vitrina(category: .container, tags: ["card"])

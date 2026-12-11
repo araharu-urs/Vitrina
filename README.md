@@ -1,131 +1,131 @@
 # Vitrina
 
-![Vitrina: catálogo web de componentes SwiftUI](Docs/vitrina-flyer.jpg)
+![Vitrina: web catalog of SwiftUI components](Docs/vitrina-flyer.jpg)
 
-Catálogo web de tus componentes SwiftUI, generado desde tus `#Preview`, en Light y Dark.
+A web catalog of your SwiftUI components, generated from your `#Preview`s, in Light and Dark.
 
-**Requisitos:** iOS 15+ (iPhone y iPad), Xcode 16+, Python 3 (el de macOS). Sin dependencias externas ni archivos de configuración.
+**Requirements:** iOS 15+ (iPhone and iPad), Xcode 16+, Python 3 (the one that ships with macOS). No external dependencies and no configuration files.
 
-## Cómo se ve
+## What it looks like
 
-Un solo comando busca los previews, los captura en el simulador y abre el catálogo:
+A single command finds your previews, captures them in the simulator and opens the catalog:
 
-![Vitrina en la terminal](Docs/Evidencia/01-terminal.png)
+![Vitrina in the terminal](Docs/Screenshots/01-terminal.png)
 
-Cada componente aparece en Light y Dark, agrupado por categoría, con su archivo y línea:
+Every component appears in Light and Dark, grouped by category, with its file and line:
 
-![Catálogo de Vitrina](Docs/Evidencia/02-catalogo.png)
+![Vitrina catalog](Docs/Screenshots/02-catalog.png)
 
-Al dar clic en un componente se abre en un lienzo, con Día y Noche lado a lado:
+Click a component to open it on a canvas, with Day and Night side by side:
 
-![Lienzo con una pantalla en Día y Noche](Docs/Evidencia/10-lienzo.png)
+![Canvas with a screen in Day and Night](Docs/Screenshots/10-canvas.png)
 
-Los previews sin `.vitrina(...)` aparecen en **Sin clasificar**, y el interruptor de arriba los muestra u oculta:
+Previews without `.vitrina(...)` show up under **Unclassified**, and the toggle at the top shows or hides them:
 
-![Sección Sin clasificar con su interruptor](Docs/Evidencia/12-sin-clasificar.png)
+![Unclassified section with its toggle](Docs/Screenshots/12-unclassified.png)
 
-Más capturas (filtros, búsqueda y vista en celular) en [Docs/Evidencia](Docs/Evidencia/README.md).
+More screenshots (filters, search, mobile and tablet) in [Docs/Screenshots](Docs/Screenshots/README.md).
 
-## Primera vez en un proyecto
+## First time in a project
 
-| Paso | Qué hacer | Dónde |
+| Step | What to do | Where |
 | -- | -- | -- |
-| 1 | Agrega el paquete `https://github.com/araharu-urs/Vitrina.git`. Enlaza `Vitrina` a tu app y `VitrinaRecorder` a tus tests. | Xcode → *File → Add Package Dependencies…* |
-| 2 | Agrega `.vitrina(category:)` al final de cada `#Preview` que quieras ver en el catálogo. La categoría es el grupo donde aparecerá: elige una de la lista (`.button`, `.text`, `.input`, `.container`, `.list`, `.navigation`, `.feedback`, `.media`, `.login`, `.screen`, `.other`) o escribe la tuya entre comillas, por ejemplo `"Tarjetas"`. | Tu código |
-| 3 | Clic derecho en el ícono azul del proyecto → **Vitrina**. Crea el archivo `vitrina`; súbelo a git. | Xcode, panel izquierdo (`⌘1`) |
+| 1 | Add the package `https://github.com/araharu-urs/Vitrina.git`. Link `Vitrina` to your app and `VitrinaRecorder` to your tests. | Xcode → *File → Add Package Dependencies…* |
+| 2 | Add `.vitrina(category:)` at the end of every `#Preview` you want in the catalog. The category is the group it appears in: pick one from the list (`.button`, `.text`, `.input`, `.container`, `.list`, `.navigation`, `.feedback`, `.media`, `.login`, `.screen`, `.other`) or write your own in quotes, for example `"Cards"`. | Your code |
+| 3 | Right-click the blue project icon → **Vitrina**. It creates the `vitrina` file; commit it. | Xcode, left panel (`⌘1`) |
 
-Agrega `.vitrina/` a tu `.gitignore`. Ahí Vitrina guarda las capturas y la compilación, que no deben subirse a git.
+Add `.vitrina/` to your `.gitignore`. That is where Vitrina stores the captures and the build, which should not be committed.
 
-Los `#Preview` que no tengan `.vitrina(...)` también aparecen, en la sección **Sin clasificar** al final del catálogo. Si un preview usa algo `private` de su archivo, Vitrina no puede copiarlo: lo omite y te avisa en la terminal.
+`#Preview`s without `.vitrina(...)` also appear, in the **Unclassified** section at the end of the catalog. If a preview uses something `private` from its file, Vitrina cannot copy it: it skips it and warns you in the terminal.
 
 ```swift
-#Preview("Primario") {
-    PrimaryButton(title: "Continuar")
-        .vitrina(category: .button)        // de la lista
+#Preview("Primary") {
+    PrimaryButton(title: "Continue")
+        .vitrina(category: .button)        // from the list
 }
 
-#Preview("Plan Pro") {
+#Preview("Pro plan") {
     PlanCard(plan: .pro)
-        .vitrina(category: "Tarjetas")     // categoría propia
+        .vitrina(category: "Cards")        // your own category
 }
 ```
 
-## Cada vez que quieras ver el catálogo
+## Every time you want to see the catalog
 
-| Paso | Qué hacer | Dónde |
+| Step | What to do | Where |
 | -- | -- | -- |
-| 1 | Actualiza a la última versión del paquete. | Xcode → *File → Packages → Update to Latest Package Versions* |
-| 2 | Compila. | Xcode → `⌘B` |
-| 3 | Corre Vitrina: `./vitrina run` | Terminal, en la carpeta del proyecto |
+| 1 | Update to the latest version of the package. | Xcode → *File → Packages → Update to Latest Package Versions* |
+| 2 | Build. | Xcode → `⌘B` |
+| 3 | Run Vitrina: `./vitrina run` | Terminal, in the project folder |
 
-- Se abre el catálogo en tu navegador. Para cerrarlo, `Ctrl + C` en la terminal.
-- Si agregas pantallas nuevas, repite esta tabla.
+- The catalog opens in your browser. To close it, press `Ctrl + C` in the terminal.
+- If you add new screens, repeat this table.
 
-## El catálogo
+## The catalog
 
-- A la izquierda, **Todos** y las categorías: elige una para ver solo esos componentes.
-- Arriba, el buscador (por nombre, tag o archivo), los filtros **Ambas / Light / Dark** y el interruptor **Sin clasificar**, que muestra u oculta los previews sin `.vitrina(...)`.
-- Clic en un componente para abrirlo en el lienzo, con su versión de **Día** y de **Noche** lado a lado. Vuelve con **← categoría** o con `Esc`.
-- Clic en la ruta del archivo para copiarla y buscarla en Xcode.
+- On the left, **All** and the categories: pick one to see only those components.
+- At the top, the search box (by name, tag or file), the **Both / Light / Dark** filters and the **Unclassified** toggle, which shows or hides previews without `.vitrina(...)`.
+- Click a component to open it on the canvas, with its **Day** and **Night** versions side by side. Go back with **← category** or `Esc`.
+- Click the file path to copy it and find it in Xcode.
 
-## Opciones
+## Options
 
-Todas son opcionales salvo `category`.
+Everything is optional except `category`.
 
 ```swift
 .vitrina(category: .screen, tags: ["onboarding"], appearances: [.dark], layout: .device)
 ```
 
-| Argumento | Para qué | Valores |
+| Argument | Purpose | Values |
 | -- | -- | -- |
-| `category` | Grupo en el catálogo | `.button`, `.text`, `.input`, `.container`, `.list`, `.navigation`, `.feedback`, `.media`, `.login`, `.screen`, `.other` o un texto: `"Tarjetas"` |
-| `tags` | Palabras para buscarlo | `["cta", "primario"]` |
-| `appearances` | En qué modos se captura | `[.light]`, `[.dark]` (por defecto, ambos) |
-| `layout` | Tamaño de la captura | `.sizeThatFits` (por defecto), `.device` (pantalla completa), `.fixed(width: 320, height: 200)` |
+| `category` | Group in the catalog | `.button`, `.text`, `.input`, `.container`, `.list`, `.navigation`, `.feedback`, `.media`, `.login`, `.screen`, `.other` or a string: `"Cards"` |
+| `tags` | Words to search for it | `["cta", "primary"]` |
+| `appearances` | Which modes to capture | `[.light]`, `[.dark]` (both by default) |
+| `layout` | Capture size | `.sizeThatFits` (default), `.device` (full screen), `.fixed(width: 320, height: 200)` |
 
-Si prefieres no tocar el código del preview, pon las mismas opciones en un comentario justo arriba:
+If you prefer not to touch the preview code, put the same options in a comment right above it:
 
 ```swift
 // #Vitrina(category: .button)
-#Preview("Primario") {
-    PrimaryButton(title: "Continuar")
+#Preview("Primary") {
+    PrimaryButton(title: "Continue")
 }
 ```
 
-## Comandos
+## Commands
 
-`./vitrina run` hace todo. Los pasos sueltos sirven para depurar o para CI.
+`./vitrina run` does everything. The individual steps are useful for debugging or CI.
 
-| Comando | Qué hace |
+| Command | What it does |
 | -- | -- |
-| `./vitrina scan` | Busca los previews, genera `VitrinaGenerated.swift` en el target de tests y actualiza el script `vitrina`. Es lo que hace el clic derecho → **Vitrina** en Xcode. |
-| `./vitrina record` | Los captura en el simulador. |
-| `./vitrina build` | Arma el sitio en `.vitrina/site`. |
-| `./vitrina serve` | Sirve el sitio. |
-| `./vitrina run` | Todo lo anterior. |
+| `./vitrina scan` | Finds the previews, generates `VitrinaGenerated.swift` in the test target and updates the `vitrina` script. This is what right-click → **Vitrina** does in Xcode. |
+| `./vitrina record` | Captures them in the simulator. |
+| `./vitrina build` | Builds the site in `.vitrina/site`. |
+| `./vitrina serve` | Serves the site. |
+| `./vitrina run` | All of the above. |
 
-Sin el script, los mismos comandos se corren con `python3 <ruta-a-Vitrina>/Tools/vitrina.py --path <carpeta-del-proyecto> run`.
+Without the script, the same commands run with `python3 <path-to-Vitrina>/Tools/vitrina.py --path <project-folder> run`.
 
-Vitrina lee tu `.xcodeproj` en cada corrida (app, target de tests y scheme) y guarda todo en `.vitrina/`.
+Vitrina reads your `.xcodeproj` on every run (app, test target and scheme) and stores everything in `.vitrina/`.
 
-Las capturas se toman en un simulador propio, *Vitrina iPhone 17 Pro*, con el iOS más reciente que tengas instalado. Vitrina lo crea la primera vez, lo enciende sin abrir la app Simulator y lo apaga al terminar, así que no toca los simuladores con los que trabajas. Si la app Simulator ya está abierta, puede mostrar su ventana mientras captura.
+Captures are taken on a dedicated simulator, *Vitrina iPhone 17 Pro*, with the newest iOS you have installed. Vitrina creates it the first time, boots it without opening the Simulator app and shuts it down when it finishes, so it never touches the simulators you work with. If the Simulator app is already open, it may show its window while capturing.
 
-## Problemas comunes
+## Troubleshooting
 
-| Síntoma | Solución |
+| Message | Solution |
 | -- | -- |
-| `no encontré el paquete Vitrina de este proyecto` | Abre el proyecto en Xcode y compila una vez (`⌘B`) para que descargue el paquete. |
-| `zsh: no such file or directory: ./vitrina` | Falta el paso 3 de *Primera vez en un proyecto*: clic derecho en el proyecto → **Vitrina**. |
-| `La captura no generó el manifiesto` | `VitrinaGenerated.swift` no está en el target de tests. Selecciónalo en Xcode y marca tu target de tests en *Target Membership*. |
-| `aviso: … usa X, que es private en su archivo; se omite` | El preview usa algo `private` o `fileprivate`. Cámbialo a `internal` para verlo en Vitrina. |
-| `'X' is inaccessible due to 'private' protection level` | Vitrina no detectó el `private`. Cambia `X` a `internal`. |
-| Aviso de `@Previewable` | Aún no se soporta; usa `.constant(...)`. |
-| `El puerto 8787 está ocupado` | Hay otro catálogo abierto. Ve a esa terminal, presiona `Ctrl+C` y vuelve a correr `./vitrina run`. |
-| `No hay simuladores de iOS` | Instala la plataforma iOS en Xcode (*Settings → Components*). |
-| `No encontré un proyecto .xcodeproj` | Corre Vitrina en la carpeta del proyecto o usa `--path`. |
-| `No hay una UIWindowScene activa` | Asigna tu app como *Host Application* del target de tests. |
-| `Missing package product 'Vitrina'` | El paquete está abierto en otra ventana de Xcode. Ciérrala y usa *File → Packages → Reset Package Caches*. |
+| `could not find this project's Vitrina package` | Open the project in Xcode and build once (`⌘B`) so it downloads the package. |
+| `zsh: no such file or directory: ./vitrina` | Step 3 of *First time in a project* is missing: right-click the project → **Vitrina**. |
+| `The capture did not produce a manifest` | `VitrinaGenerated.swift` is not in the test target. Select it in Xcode and check your test target under *Target Membership*. |
+| `warning: … uses X, which is private to its file …; skipped` | The preview uses something `private` or `fileprivate`. Change it to `internal` to see it in Vitrina. |
+| `'X' is inaccessible due to 'private' protection level` | Vitrina did not detect the `private`. Change `X` to `internal`. |
+| `@Previewable` warning | Not supported yet; use `.constant(...)`. |
+| `Port 8787 is busy` | Another catalog is open. Go to that terminal, press `Ctrl+C` and run `./vitrina run` again. |
+| `No iOS simulators` | Install the iOS platform in Xcode (*Settings → Components*). |
+| `No .xcodeproj project found` | Run Vitrina in the project folder or use `--path`. |
+| `There is no active UIWindowScene` | Set your app as the *Host Application* of the test target. |
+| `Missing package product 'Vitrina'` | The package is open in another Xcode window. Close it and use *File → Packages → Reset Package Caches*. |
 
-## Licencia
+## License
 
 MIT

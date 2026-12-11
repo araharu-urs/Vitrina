@@ -6,17 +6,17 @@ struct VitrinaHomeScreen: View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 16) {
-                    VitrinaBanner(message: "Catálogo actualizado")
-                    VitrinaCard(title: "Botones", systemImage: "hand.tap.fill") {
-                        Text("Primario y secundario, con el color de marca.")
+                    VitrinaBanner(message: "Catalog updated")
+                    VitrinaCard(title: "Buttons", systemImage: "hand.tap.fill") {
+                        Text("Primary and secondary, in the brand color.")
                     }
-                    VitrinaCard(title: "Entradas", systemImage: "character.cursor.ibeam") {
-                        Text("Campos de texto y contraseña.")
+                    VitrinaCard(title: "Inputs", systemImage: "character.cursor.ibeam") {
+                        Text("Text and password fields.")
                     }
-                    VitrinaCard(title: "Pantallas", systemImage: "iphone") {
-                        Text("Login, inicio y ajustes.")
+                    VitrinaCard(title: "Screens", systemImage: "iphone") {
+                        Text("Login, home and settings.")
                     }
-                    NavigationLink("Ajustes") {
+                    NavigationLink("Settings") {
                         VitrinaSettingsScreen()
                     }
                     .padding(.top, 8)
@@ -29,7 +29,7 @@ struct VitrinaHomeScreen: View {
     }
 }
 
-#Preview("Inicio") {
+#Preview("Home") {
     VitrinaHomeScreen()
         .vitrina(category: .screen, tags: ["navigation", "scrollview"], layout: .device)
 }

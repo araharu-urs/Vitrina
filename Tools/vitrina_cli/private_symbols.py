@@ -13,7 +13,7 @@ MEMBER = re.compile(rf"\b(?:static\s+|class\s+)?{KINDS}\s+`?(\w+)")
 
 
 def private_symbols(masked: str) -> Set[str]:
-    """Nombres `private`/`fileprivate` de un archivo que un preview copiado a otro archivo ya no podría usar."""
+    """`private`/`fileprivate` names in a file that a preview copied to another file could no longer use."""
     depth = _depths(masked)
     symbols: Set[str] = set()
     for match in DECLARATION.finditer(masked):

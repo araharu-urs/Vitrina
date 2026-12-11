@@ -1,4 +1,4 @@
-/// Datos con los que un preview se publica en el catálogo.
+/// Data a preview is published with in the catalog.
 public struct VitrinaMetadata: Hashable, Sendable {
     public let category: VitrinaCategory
     public let tags: [String]

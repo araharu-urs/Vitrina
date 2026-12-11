@@ -29,11 +29,11 @@ def serve(config: VitrinaConfig, open_browser: bool) -> None:
         if error.errno != errno.EADDRINUSE:
             raise
         raise VitrinaServerError(
-            f"El puerto {config.port} está ocupado; seguramente hay otro catálogo abierto. "
-            "Ve a esa terminal, presiona Ctrl+C y vuelve a correr ./vitrina run"
+            f"Port {config.port} is busy; another catalog is probably open. "
+            "Go to that terminal, press Ctrl+C and run ./vitrina run again"
         ) from error
     url = f"http://127.0.0.1:{config.port}"
-    print(f"Vitrina en {url} (Ctrl+C para detener)")
+    print(f"Vitrina at {url} (Ctrl+C to stop)")
     if open_browser:
         webbrowser.open(url)
     try:

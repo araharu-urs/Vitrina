@@ -7,17 +7,17 @@ const VitrinaState = {
   selected: null,
 };
 
-const VitrinaUnclassified = "Sin clasificar";
+const VitrinaUnclassified = "Unclassified";
 const VitrinaLabels = { light: "Light", dark: "Dark" };
-const VitrinaCanvasLabels = { light: "Día", dark: "Noche" };
+const VitrinaCanvasLabels = { light: "Day", dark: "Night" };
 
 async function loadVitrina() {
   const response = await fetch("vitrina-manifest.json", { cache: "no-store" });
   const manifest = await response.json();
   VitrinaState.entries = manifest.entries;
-  const date = new Date(manifest.generatedAt).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" });
+  const date = new Date(manifest.generatedAt).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
   document.getElementById("vitrina-meta").textContent =
-    `${manifest.entries.length} componentes · ${manifest.device} · ${date}`;
+    `${manifest.entries.length} components · ${manifest.device} · ${date}`;
   bindVitrinaControls();
   applyVitrinaRoute();
 }
@@ -108,7 +108,7 @@ function groupVitrinaEntries(entries) {
     groups.get(entry.category).push(entry);
   });
   return [...groups.entries()].sort(([a], [b]) =>
-    (a === VitrinaUnclassified) - (b === VitrinaUnclassified) || a.localeCompare(b, "es")
+    (a === VitrinaUnclassified) - (b === VitrinaUnclassified) || a.localeCompare(b, "en")
   );
 }
 
@@ -125,7 +125,7 @@ function renderVitrina() {
 
 function renderVitrinaCategories(groups, total) {
   document.getElementById("vitrina-categories").replaceChildren(
-    vitrinaCategoryLink("Todos", "#", total, VitrinaState.category === null),
+    vitrinaCategoryLink("All", "#", total, VitrinaState.category === null),
     ...groups.map(([category, entries]) =>
       vitrinaCategoryLink(category, `#${vitrinaAnchor(category)}`, entries.length, VitrinaState.category === category)
     )
@@ -142,7 +142,7 @@ function vitrinaCategoryLink(label, href, count, current) {
 function renderVitrinaCatalog(groups) {
   const catalog = document.getElementById("vitrina-catalog");
   if (groups.length === 0) {
-    catalog.replaceChildren(element("p", { class: "vitrina-empty" }, "Sin resultados."));
+    catalog.replaceChildren(element("p", { class: "vitrina-empty" }, "No results."));
     return;
   }
   catalog.replaceChildren(
@@ -158,7 +158,7 @@ function renderVitrinaCatalog(groups) {
 
 function vitrinaCard(entry) {
   const card = element("article", { class: "vitrina-card" });
-  const stages = element("a", { class: "vitrina-stages", href: `#${entry.id}`, title: "Abrir en el lienzo" });
+  const stages = element("a", { class: "vitrina-stages", href: `#${entry.id}`, title: "Open on the canvas" });
   stages.append(...visibleVitrinaSnapshots(entry).map((snapshot) => vitrinaStage(entry, snapshot)));
 
   const info = element("div", { class: "vitrina-info" });
@@ -223,17 +223,17 @@ function vitrinaTags(entry) {
 
 function vitrinaSource(entry) {
   const reference = `${entry.file}:${entry.line}`;
-  const button = element("button", { class: "vitrina-source", type: "button", title: "Copiar ubicación" }, reference);
+  const button = element("button", { class: "vitrina-source", type: "button", title: "Copy location" }, reference);
   button.addEventListener("click", async () => {
     await navigator.clipboard.writeText(reference);
-    button.textContent = "Copiado";
+    button.textContent = "Copied";
     setTimeout(() => { button.textContent = reference; }, 1200);
   });
   return button;
 }
 
 function vitrinaAnchor(category) {
-  return `categoria-${category.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-")}`;
+  return `category-${category.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-")}`;
 }
 
 function element(tag, attributes = {}, text) {
@@ -245,6 +245,6 @@ function element(tag, attributes = {}, text) {
 
 loadVitrina().catch(() => {
   document.getElementById("vitrina-catalog").replaceChildren(
-    element("p", { class: "vitrina-empty" }, "No se encontró vitrina-manifest.json. Ejecuta: ./vitrina run")
+    element("p", { class: "vitrina-empty" }, "vitrina-manifest.json not found. Run: ./vitrina run")
   );
 });

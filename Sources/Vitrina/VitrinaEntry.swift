@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Un preview listo para capturarse. `vitrina.py scan` genera estas entradas en `VitrinaGenerated.swift`.
+/// A preview ready to be captured. `vitrina.py scan` generates these entries in `VitrinaGenerated.swift`.
 public struct VitrinaEntry: Identifiable, Sendable {
     public let id: String
     public let name: String

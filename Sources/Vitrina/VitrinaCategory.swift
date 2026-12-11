@@ -1,6 +1,6 @@
-/// Grupo en el que aparece un componente dentro del catálogo.
+/// Group a component appears in within the catalog.
 ///
-/// Usa las categorías predefinidas o crea una propia con un literal: `.vitrina(category: "Tarjetas")`.
+/// Use the predefined categories or create your own with a literal: `.vitrina(category: "Cards")`.
 public struct VitrinaCategory: RawRepresentable, Hashable, Sendable, ExpressibleByStringLiteral {
     public let rawValue: String
 
@@ -14,17 +14,17 @@ public struct VitrinaCategory: RawRepresentable, Hashable, Sendable, Expressible
 }
 
 public extension VitrinaCategory {
-    static let button: VitrinaCategory = "Botones"
-    static let text: VitrinaCategory = "Texto"
-    static let input: VitrinaCategory = "Entradas"
-    static let container: VitrinaCategory = "Contenedores"
-    static let list: VitrinaCategory = "Listas"
-    static let navigation: VitrinaCategory = "Navegación"
+    static let button: VitrinaCategory = "Buttons"
+    static let text: VitrinaCategory = "Text"
+    static let input: VitrinaCategory = "Inputs"
+    static let container: VitrinaCategory = "Containers"
+    static let list: VitrinaCategory = "Lists"
+    static let navigation: VitrinaCategory = "Navigation"
     static let feedback: VitrinaCategory = "Feedback"
     static let media: VitrinaCategory = "Media"
     static let login: VitrinaCategory = "Login"
-    static let screen: VitrinaCategory = "Pantallas"
-    static let other: VitrinaCategory = "Otros"
-    /// La usa Vitrina para los `#Preview` sin `.vitrina(...)`. El catálogo permite ocultarlos.
-    static let unclassified: VitrinaCategory = "Sin clasificar"
+    static let screen: VitrinaCategory = "Screens"
+    static let other: VitrinaCategory = "Other"
+    /// Used by Vitrina for `#Preview`s without `.vitrina(...)`. The catalog can hide them.
+    static let unclassified: VitrinaCategory = "Unclassified"
 }

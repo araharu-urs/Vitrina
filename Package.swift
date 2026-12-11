@@ -18,9 +18,9 @@ let package = Package(
         .plugin(
             name: "VitrinaPlugin",
             capability: .command(
-                intent: .custom(verb: "vitrina", description: "Genera y captura el catálogo de componentes de Vitrina"),
+                intent: .custom(verb: "vitrina", description: "Generates and captures the Vitrina component catalog"),
                 permissions: [
-                    .writeToPackageDirectory(reason: "Vitrina escribe VitrinaGenerated.swift y la carpeta .vitrina")
+                    .writeToPackageDirectory(reason: "Vitrina writes VitrinaGenerated.swift, the vitrina script and the .vitrina folder")
                 ]
             )
         )
